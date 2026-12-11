@@ -45,6 +45,7 @@ rep(`<a class="ul" href="#koleksi">Koleksi</a>
     <a class="ul" href="/explorer/">Explorer</a>`);
 rep(`aria-label="Hubungkan Minerva Wallet"`, `aria-label="Hubungkan dompet"`);
 rep(`<div class="nav-right">`, `<div class="nav-right">
+    <a class="gh-ico" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><img src="assets/img/brand/github.svg" width="18" height="18" alt=""></a>
     <button class="ca-chip" id="caChip" type="button" hidden title="Salin alamat kontrak"><span>CA</span><code>—</code></button>`);
 
 // ---------------------------------------------------------------- hero
@@ -54,6 +55,7 @@ rep(/<p class="hero-desc rise"[^>]*>[\s\S]*?<\/p>/, `<p class="hero-desc rise" s
 rep(`<a class="btn solid" href="#tiket">Pesan Tiket · MRV</a>
       <a class="btn" href="#koleksi">Koleksi Digital</a>`, `<a class="btn solid" href="#akun">Create account</a>
       <a class="btn" href="#mining">Start mining</a>
+      <a class="btn gh-btn" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener"><img src="assets/img/brand/github.svg" width="16" height="16" alt="">Source on GitHub</a>
       <a class="btn" id="buyLink" href="#" target="_blank" rel="noopener" hidden>Buy</a>`);
 rep(`<span>Tanggal<b>[TANGGAL PAMERAN]</b></span>
       <span>Lokasi<b>[KOTA]</b></span>
@@ -263,6 +265,10 @@ rep("</head>", `<style>
 .mine{max-width:1280px;margin:0 auto;padding:150px var(--pad) 130px}
 @media (max-width:760px){.mine{padding:96px var(--pad) 80px}.mine-grid,.visit-grid{margin-top:40px;gap:36px}.mine-stats{gap:22px 16px}.mine-stats .chain-v{font-size:22px}.altar-grid{margin-top:40px}}
 .mine-head{max-width:820px}
+.gh-btn img{margin-right:10px;vertical-align:-3px;opacity:.9}
+.gh-ico{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid rgba(226,197,138,.22);margin-right:10px;transition:border-color .3s,background .3s}
+.gh-ico:hover{border-color:#e2c58a;background:rgba(226,197,138,.08)}.gh-ico img{opacity:.85}
+@media (max-width:760px){.gh-ico{width:36px;height:36px;margin-right:6px}}
 .mine-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,30vw,420px);gap:clamp(32px,5vw,80px);align-items:center}
 .mine-coin{position:relative;margin:0;aspect-ratio:1;display:grid;place-items:center}
 .mine-coin video,.mine-coin img{position:relative;width:100%;height:auto;grid-area:1/1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) brightness(1.14) saturate(1.06)}
