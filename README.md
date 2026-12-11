@@ -5,6 +5,7 @@ A proof-of-work Layer 1 where every account is post-quantum. The node accepts on
 AETERNA is built from [Minerva](https://github.com/MinervaQuantum/minerva-network) (MIT). It keeps Minerva's consensus rules, system contracts and bridge, and changes the chain ids, the genesis, the client name and the `doctor` checks.
 
 - Site: https://aeternachain.org
+- X: https://x.com/aeternachain
 - Proof, every claim re-checked live (no JavaScript needed): https://aeternachain.org/proof/ · [JSON](https://aeternachain.org/proof.json) · [llms.txt](https://aeternachain.org/llms.txt)
 
 ## Status
