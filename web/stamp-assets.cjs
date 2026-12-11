@@ -6,7 +6,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.
 let n = 0;
 for (const f of walk(SITE)) {
   const h = fs.readFileSync(f, 'utf8');
-  const o = h.replace(/(["'])(\/assets\/(?:js|css)\/[\w.-]+\.(?:js|css))(?:\?v=[\w]+)?\1/g, (m, q, p) => { const v = hash(p); return v ? (n++, `${q}${p}?v=${v}${q}`) : m; });
+  const o = h.replace(/(["'])(\/?assets\/(?:js|css)\/[\w.-]+\.(?:js|css))(?:\?v=[\w]+)?\1/g, (m, q, p) => { const v = hash(p); return v ? (n++, `${q}${p}?v=${v}${q}`) : m; });
   if (o !== h) fs.writeFileSync(f, o);
 }
 console.log('stamped', n, 'asset links');
