@@ -41,19 +41,20 @@ async function again(fn, tries = 5) {
 }
 
 // ---------------------------------------------------------------- sign in with the owner wallet
-export const ownerWallets = () => (process.env.AETERNA_OWNER_WALLETS || "").split(",").map((x) => x.trim().toLowerCase()).filter(isAddr);
+// The owner is the wallet in AETERNA_OWNER_WALLETS, or, when that is empty, the first wallet that connects and signs (saved in owner.json).
+export const ownerWallets = () => { const env = (process.env.AETERNA_OWNER_WALLETS || "").split(",").map((x) => x.trim().toLowerCase()).filter(isAddr); if (env.length) return env; const o = read("owner.json", null); return o && isAddr(o.wallet) ? [lc(o.wallet)] : []; };
+export const claimOpen = () => ownerWallets().length === 0;
 const nonces = new Map(), SESSION_MS = 12 * 3600_000;
 const tokHash = (t) => crypto.createHash("sha256").update(String(t || "")).digest("hex");
 const sessions = new Map(Object.entries(read("sessions.json", {})).filter(([, v]) => v && v.exp > Date.now()));
 const saveSessions = () => write("sessions.json", Object.fromEntries(sessions));
 export function authNonce(wallet) {
   if (!isAddr(wallet)) throw new Error("Connect a wallet first.");
-  if (!ownerWallets().length) throw new Error("No owner wallet is set on the server (AETERNA_OWNER_WALLETS).");
-  if (!ownerWallets().includes(lc(wallet))) throw new Error(`This wallet (${ethers.getAddress(wallet)}) is not the owner of this panel. Switch to the owner wallet in your wallet app and connect again.`);
+  if (!claimOpen() && !ownerWallets().includes(lc(wallet))) throw new Error(`This wallet (${ethers.getAddress(wallet)}) is not the owner of this panel. Switch to the owner wallet in your wallet app and connect again.`);
   for (const [k, v] of nonces) if (v.exp < Date.now()) nonces.delete(k);
   if (nonces.size > 500) nonces.clear();
   const nonce = crypto.randomBytes(16).toString("hex");
-  const message = `AETERNA owner panel\n\nSign in as ${ethers.getAddress(wallet)}.\nThis signature is free and sends nothing.\n\nNonce: ${nonce}\nIssued: ${new Date().toISOString()}`;
+  const message = `AETERNA owner panel\n\n${claimOpen() ? "Claim this panel: this wallet becomes its only owner.\n" : ""}Sign in as ${ethers.getAddress(wallet)}.\nThis signature is free and sends nothing.\n\nNonce: ${nonce}\nIssued: ${new Date().toISOString()}`;
   nonces.set(nonce, { wallet: lc(wallet), message, exp: Date.now() + 5 * 60_000 });
   return { nonce, message };
 }
@@ -62,6 +63,7 @@ export function authVerify(wallet, nonce, signature) {
   if (!n || n.exp < Date.now() || n.wallet !== lc(wallet)) throw new Error("The sign-in request expired. Try again.");
   let who = ""; try { who = lc(ethers.verifyMessage(n.message, String(signature || ""))); } catch {}
   if (who !== n.wallet) throw new Error("That signature does not match the wallet.");
+  if (claimOpen()) { write("owner.json", { wallet: who, claimedAt: new Date().toISOString() }); log("ok", `Panel claimed by ${ethers.getAddress(who)}`); }
   if (!ownerWallets().includes(who)) throw new Error("This wallet is not the owner of this panel.");
   for (const [k, v] of sessions) if (v.exp < Date.now()) sessions.delete(k);
   const token = "s." + crypto.randomBytes(32).toString("hex");

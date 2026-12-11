@@ -95,6 +95,7 @@
     const box = $("wlist"); box.innerHTML = "";
     list.forEach((w) => { const b = document.createElement("button"); b.type = "button"; b.className = "wopt"; b.innerHTML = (w.icon ? `<img src="${esc(w.icon)}" alt="">` : "") + `<span>${esc(w.name)}</span>`; b.onclick = () => { box.innerHTML = ""; signIn(w.provider); }; box.append(b); });
   };
+  fetch("/api/panel/open").then((r) => r.json()).then((o) => { if (o && o.claimOpen) { $("gatelead").textContent = "This panel has no owner yet. The first wallet that connects and signs becomes its only owner. Signing is free and sends nothing."; $("connect").textContent = "Connect and claim"; } }).catch(() => {});
   $("logout").onclick = (e) => { e.preventDefault(); sessionEnded("Signed out."); };
   if (KEY) enter();
 

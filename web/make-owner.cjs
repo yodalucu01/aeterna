@@ -7,7 +7,7 @@ const shell = eval('(' + m.slice(i, j).replace('const shell = ', '') + ')');
 let html = shell('owner', 'Owner panel', 'AETERNA owner panel.', body);
 html = html.replace('<meta name="description"', '<meta name="robots" content="noindex,nofollow">\n<meta name="description"')
   .replace('<script src="/assets/js/docs.js"></script>', '<script src="/assets/js/docs.js"></script>\n<script src="/assets/js/panel.js"></script>')
-  .replace('href="/assets/css/docs.css"', 'href="/assets/css/docs.css?v=1796982364"').replace('src="/assets/js/panel.js"', 'src="/assets/js/panel.js?v=1796982364"')
+  .replace('href="/assets/css/docs.css"', 'href="/assets/css/docs.css?v=1796982586"').replace('src="/assets/js/panel.js"', 'src="/assets/js/panel.js?v=1796982586"')
   .replace(/<link rel="canonical"[^>]*>\n/, '');
 fs.mkdirSync(__dirname + '/site/owner', { recursive: true });
 fs.writeFileSync(__dirname + '/site/owner/index.html', html);

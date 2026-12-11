@@ -141,6 +141,7 @@ async function panelRoute(p, req, ip) {
   if (panelBlocked(ip)) throw Object.assign(new Error("Too many failed sign-ins. Wait 10 minutes."), { status: 429 });
   const P = await panel();
   const body = req.method === "POST" ? JSON.parse((await readBody(req)) || "{}") : {};
+  if (p === "/api/panel/open") return { claimOpen: P.claimOpen() };
   if (p === "/api/panel/nonce" && req.method === "POST") return P.authNonce(body.wallet);
   if (p === "/api/panel/verify" && req.method === "POST") { try { return P.authVerify(body.wallet, body.nonce, body.signature); } catch (e) { panelMissed(ip); throw Object.assign(e, { status: 401 }); } }
   if (!P.sessionOk(String(req.headers["x-panel-key"] || ""))) { panelMissed(ip); throw Object.assign(new Error("Your session ended. Connect the wallet again."), { status: 401 }); }
