@@ -49,8 +49,8 @@ export function makeProof({ rpc, chainStats, chainId, genesis, remoteRpc, relaye
 
     // 4 emission
     const issuedOk = !st.err && BigInt(st.issued || 0) > 0n;
-    claim("emission", "New coins come only from mining: 1 AETERNA per block, halving every 10,500,000 blocks (21,000,000 in all)", issuedOk ? "LIVE" : "CHECK",
-      st.err || `${fmt(st.issued || 0)} issued over ${st.height} blocks; current reward ${fmt(st.reward || 0)}; next halving at block ${st.nextHalving}`,
+    claim("emission", "Block rewards: 1 AETERNA per block, halving every 10,500,000 blocks (21,000,000 in all); the testnet genesis also holds 12,001,000 listed test coins", issuedOk ? "LIVE" : "CHECK",
+      st.err || `${fmt(st.issued || 0)} mined over ${st.height} blocks; current reward ${fmt(st.reward || 0)}; next halving at block ${st.nextHalving}; genesis ${fmt(st.genesisSupply || 0)} (bridge reserve 10,000,000, migration reserve 1,000,000, operator and faucet 1,000,000, relayer gas 1,000; addresses on /network/)`,
       [{ how: "supply statement counted block by block", url: `${SITE}/network/` }, { how: "raw numbers", url: `${SITE}/api/chain` }]);
 
     // 5 fee split

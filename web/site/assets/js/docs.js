@@ -73,7 +73,8 @@
       row('Genesis message', esc(s.extraData)),
     ].join(''));
     set('#supply', [
-      row('Genesis allocation', `${fmt(s.genesisSupply, 0)} ${T} <span class="fine">(${CONFIG.chainId === 46639 ? 'genesis' : 'test faucet pool, no value'})</span>`),
+      row('Genesis allocation', `${fmt(s.genesisSupply, 0)} ${T} <span class="fine">${CONFIG.chainId === 46639 ? '' : '(test coins, no value)'}</span>`),
+      ...(CONFIG.chainId === 46639 ? [] : [['Bridge liquidity reserve', '0x0000000000000000000000000000000000000303', '10,000,000'], ['Migration reserve (as in Minerva)', '0x0000000000000000000000000000000000000205', '1,000,000'], ['Operator and faucet', '0x40c0bc973905c6be5fe861c36620753c786ddc65', '1,000,000'], ['Bridge relayer gas', '0xb8094752adb9db446e3cbe5548c6129abe82fee0', '1,000']].map(([n, ad, v]) => row('&nbsp;&nbsp;· ' + n, `${v} ${T} <a class="mono fine" href="/explorer/?q=${ad}">${ad.slice(0, 6)}…${ad.slice(-4)}</a>`))),
       row('Mined so far', `${fmt(s.issued, 4)} ${T} <span class="fine">of ${fmt(s.scheduleCap, 0)} scheduled</span>`),
       row('Base fee burned', `${fmt(s.burned, 10)} ${T}`), row('Held at 0x…dEaD', `${fmt(s.sentToDead, 6)} ${T}`),
       row('Fees paid to miners', `${fmt(BigInt(s.feesToMiners) + BigInt(s.tips), 10)} ${T}`),

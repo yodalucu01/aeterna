@@ -328,7 +328,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="intro-text reveal">
     <p><span class="drop gold">A</span> large enough quantum computer will break ECDSA, the signature that guards almost every crypto wallet today. On most chains that means every account at once. AETERNA removes ECDSA from the chain itself.</p>
     <p>Every AETERNA account is bound to an ML-DSA-65 key from the first block. The node checks that signature for every transaction; there is no other way in. Your key is made in your browser and never leaves it.</p>
-    <p>New coins come only from mining. One coin per block, halving every 10.5 million blocks: 21 million in all.</p>
+    <p>Block rewards follow a fixed schedule: one coin per block, halving every 10.5 million blocks, 21 million in all. The testnet genesis also holds 12,001,000 test coins for the bridge reserve, the migration reserve and the faucet, listed address by address on the <a href="/network/">Network</a> page.</p>
   </div>
 </section>
 
@@ -390,12 +390,12 @@ button{font-family:inherit;cursor:pointer}
   <div class="visit-in">
     <div style="text-align:center" class="reveal">
       <p class="eyebrow" style="margin-bottom:24px">II &nbsp;—&nbsp; Post-Quantum Account</p>
-      <h2 class="h2" style="font-size:clamp(44px,5vw,72px)">One key, <em class="gold">checked by every node</em></h2>
+      <h2 class="h2" style="font-size:clamp(44px,5vw,72px)">One key, <em class="gold">checked on every transaction</em></h2>
     </div>
     <div class="visit-grid">
       <div class="info reveal">
         <div><p class="chain-k" style="color:var(--gold)">Signature</p><p class="v">ML-DSA-65 · NIST FIPS 204</p></div>
-        <div><p class="chain-k" style="color:var(--gold)">Checked by</p><p class="v">Every node, for every transaction</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Checked by</p><p class="v">The node, for every transaction</p></div>
         <div><p class="chain-k" style="color:var(--gold)">Transaction type</p><p class="v">0x4D only · ECDSA refused</p></div>
         <div><p class="chain-k" style="color:var(--gold)">Replay</p><p class="v">Bound to this chain's id · cannot be replayed elsewhere</p></div>
       </div>
@@ -440,7 +440,7 @@ button{font-family:inherit;cursor:pointer}
       <ul class="points mine-rules">
         <li><span>i.</span>The payout address is set on your node. Only post-quantum addresses can spend what it earns.</li>
         <li><span>ii.</span>Miners also earn 30% of every base fee in their block. The other 70% is burned.</li>
-        <li><span>iii.</span>No premine is paid to miners: the 21 million schedule comes only from blocks.</li>
+        <li><span>iii.</span>The 21 million mining schedule is paid only through blocks. Genesis coins (bridge reserve, migration reserve, faucet) are separate and listed on the Network page.</li>
       </ul>
     </div>
   </div>
