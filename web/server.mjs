@@ -144,7 +144,8 @@ async function panelRoute(p, req, ip) {
   if (p === "/api/panel/open") return { claimOpen: P.claimOpen() };
   if (p === "/api/panel/nonce" && req.method === "POST") return P.authNonce(body.wallet);
   if (p === "/api/panel/verify" && req.method === "POST") { try { return P.authVerify(body.wallet, body.nonce, body.signature); } catch (e) { panelMissed(ip); throw Object.assign(e, { status: 401 }); } }
-  if (!P.sessionOk(String(req.headers["x-panel-key"] || ""))) { panelMissed(ip); throw Object.assign(new Error("Your session ended. Connect the wallet again."), { status: 401 }); }
+  // an ended session is not a guess (sessions are 256-bit random), so it never counts toward the lockout
+  if (!P.sessionOk(String(req.headers["x-panel-key"] || ""))) { throw Object.assign(new Error("Your session ended. Connect the wallet again."), { status: 401 }); }
   if (p === "/api/panel/status") return P.status();
   if (p === "/api/panel/token" && req.method === "POST") return P.saveToken(body);
   if (p === "/api/panel/owner-quote" && req.method === "POST") return P.ownerBuyQuote(body.usd, body.wallet);
