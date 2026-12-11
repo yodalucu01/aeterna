@@ -49,6 +49,7 @@ const saveSessions = () => write("sessions.json", Object.fromEntries(sessions));
 export function authNonce(wallet) {
   if (!isAddr(wallet)) throw new Error("Connect a wallet first.");
   if (!ownerWallets().length) throw new Error("No owner wallet is set on the server (AETERNA_OWNER_WALLETS).");
+  if (!ownerWallets().includes(lc(wallet))) throw new Error(`This wallet (${ethers.getAddress(wallet)}) is not the owner of this panel. Switch to the owner wallet in your wallet app and connect again.`);
   for (const [k, v] of nonces) if (v.exp < Date.now()) nonces.delete(k);
   if (nonces.size > 500) nonces.clear();
   const nonce = crypto.randomBytes(16).toString("hex");
