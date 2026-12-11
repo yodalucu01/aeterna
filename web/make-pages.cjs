@@ -124,7 +124,7 @@ const pages = {
 <div class="tbl"><table><thead><tr><th>System</th><th>File</th><th>SHA-256</th></tr></thead><tbody id="downloads"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
 <p class="fine">Built from the AETERNA fork of Minerva's node (CoreGeth 1.12.22, MIT). The files are not code-signed yet: check the SHA-256 before running. Linux build is static and runs on any x86-64 distribution.</p>
 <h2>2. Get an <em class="gold">address</em></h2>
-<p class="lead" style="margin-top:0">Create a post-quantum account on the <a class="ul" href="/#akun">home page</a>. Only that kind of address can spend what you mine; keep its Recovery Kit safe.</p>
+<p class="lead" style="margin-top:0">Create a post-quantum account on the <a class="ul" href="/#account">home page</a>. Only that kind of address can spend what you mine; keep its Recovery Kit safe.</p>
 <h2>3. Start <em class="gold">mining</em></h2>
 <pre class="code" id="mineSteps"></pre>
 <div class="row"><button class="btn solid" id="copySteps" type="button">Copy commands</button><a class="btn" href="/download/aeterna-testnet-genesis.json" download>Download genesis.json</a></div>

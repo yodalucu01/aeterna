@@ -128,12 +128,12 @@
         const bal = await view(rem, B.token, SEL.balanceOf + addrWord(evm)).catch(() => null);
         $('#bBal').innerHTML = `Wallet ${short(evm)} · ${bal === null ? '…' : fmt(bal)} ${esc(C.ticker)} on ${esc(B.remoteShort)}`;
       }
-      if (!pqAddr()) $('#bMsg').innerHTML = 'No AETERNA account in this browser yet: <a class="ul" href="/#akun">create one</a> or paste any AETERNA address.';
+      if (!pqAddr()) $('#bMsg').innerHTML = 'No AETERNA account in this browser yet: <a class="ul" href="/#account">create one</a> or paste any AETERNA address.';
       else $('#bMsg').textContent = '';
     } else {
       $('#bRecipHint').textContent = `· your ${B.remoteShort} wallet`;
       if (!$('#bTo').value && evm) $('#bTo').value = evm;
-      if (!pqAddr()) { btn('Create an AETERNA account', 'solid', () => (location.href = '/#akun')); $('#bBal').textContent = 'Send from your AETERNA account.'; }
+      if (!pqAddr()) { btn('Create an AETERNA account', 'solid', () => (location.href = '/#account')); $('#bBal').textContent = 'Send from your AETERNA account.'; }
       else {
         btn(ACC.key ? 'Bridge to ' + esc(B.remoteShort) : 'Unlock and bridge', 'solid', (b) => run(b, bridgeOut, 'Bridging…'));
         if (!evm && window.ethereum) btn('Use my wallet address', '', (b) => run(b, connect));

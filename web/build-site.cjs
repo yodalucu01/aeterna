@@ -310,6 +310,7 @@ rep("</head>", `<style>
 </head>`);
 
 for (const [a, c] of require("./i18n-en.cjs").sort((x, y) => y[0].length - x[0].length)) { if (!h.includes(a)) continue; h = h.split(a).join(c); }
+h = h.split('id="akun"').join('id="account"').split('href="#akun"').join('href="#account"').split('id="koleksi"').join('id="gallery"').split('href="#koleksi"').join('href="#gallery"').split("'akun','mining','altar','koleksi'").join("'account','mining','altar','gallery'");
 fs.writeFileSync(path.join(SITE, "index.html"), h);
 const left = (h.match(/MRV|Minerva Wallet|\[[A-Z ]{4,}\]/g) || []);
 console.log("replacements", n, "| bytes", h.length, "| leftovers", left.length ? [...new Set(left)].join(",") : "none");

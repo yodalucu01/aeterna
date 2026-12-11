@@ -196,10 +196,10 @@ button{font-family:inherit;cursor:pointer}
 </style>
 <nav class="nav" id="nav" aria-label="Main navigation">
   <div class="nav-links" id="navLinks">
-    <a class="ul" href="#akun">Account</a>
+    <a class="ul" href="#account">Account</a>
     <a class="ul" href="#mining">Mining</a>
     <a class="ul" href="#altar">Burn</a>
-    <a class="ul" href="#koleksi">Gallery</a>
+    <a class="ul" href="#gallery">Gallery</a>
     <a class="ul" href="/bridge/">Bridge</a>
     <a class="ul" href="/explorer/">Explorer</a>
   </div>
@@ -252,7 +252,7 @@ button{font-family:inherit;cursor:pointer}
     <p class="hero-sub rise" style="animation-delay:.7s">A chain where every account is post-quantum</p>
     <p class="hero-desc rise" style="animation-delay:.85s">AETERNA is its own mineable blockchain. The chain accepts only transactions signed with ML-DSA-65 (NIST FIPS 204): ordinary ECDSA wallets are refused at the protocol. 70% of every base fee is burned, 30% pays the miner.</p>
     <div class="hero-cta rise" style="animation-delay:1s">
-      <a class="btn solid" href="#akun">Create account</a>
+      <a class="btn solid" href="#account">Create account</a>
       <a class="btn" href="#mining">Start mining</a>
       <a class="btn gh-btn" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener"><img src="assets/img/brand/github.svg" width="16" height="16" alt="">Source on GitHub</a>
       <a class="btn gh-btn" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener"><img src="assets/img/brand/npm.svg" width="18" height="18" alt="">SDK on npm</a>
@@ -353,7 +353,7 @@ button{font-family:inherit;cursor:pointer}
     <h2 class="h2" id="howTitle" style="font-size:clamp(38px,4vw,58px)">Three steps to <em class="gold">eternal gold</em></h2>
   </div>
   <div class="how-grid reveal">
-    <div><div class="how-n gold">i.</div><h3>Create an account</h3><p>Your ML-DSA-65 key is made in this browser. You download its encrypted Recovery Kit. The address is yours at once; no transaction is needed to open it.</p><a class="ul" href="#akun">Create account</a></div>
+    <div><div class="how-n gold">i.</div><h3>Create an account</h3><p>Your ML-DSA-65 key is made in this browser. You download its encrypted Recovery Kit. The address is yours at once; no transaction is needed to open it.</p><a class="ul" href="#account">Create account</a></div>
     <div><div class="how-n gold">ii.</div><h3>Mine</h3><p>Run an AETERNA node with your address as the payout. Every block it finds pays one coin plus 30% of the block's base fees, straight to your post-quantum account.</p><a class="ul" href="#mining">Start mining</a></div>
     <div><div class="how-n gold">iii.</div><h3>Burn</h3><p>Every transaction pays a base fee. The protocol burns 70% of it forever. The more the chain is used, the more AETERNA disappears.</p><a class="ul" href="#altar">See the burn</a></div>
   </div>
@@ -388,7 +388,7 @@ button{font-family:inherit;cursor:pointer}
 .receipt.show{display:block}
 .fine{margin:18px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted-3)}
 </style>
-<section id="akun" class="visit">
+<section id="account" class="visit">
   <div class="visit-in">
     <div style="text-align:center" class="reveal">
       <p class="eyebrow" style="margin-bottom:24px">II &nbsp;—&nbsp; Post-Quantum Account</p>
@@ -504,7 +504,7 @@ button{font-family:inherit;cursor:pointer}
 @media (max-width:760px){.foot{padding-bottom:110px}}
 .hint{margin:-40px 0 56px;font-size:13px;letter-spacing:.08em;color:var(--muted-3)}
 </style>
-<section id="koleksi" class="wrap" style="padding-bottom:160px">
+<section id="gallery" class="wrap" style="padding-bottom:160px">
   <div class="sec-head">
     <h2 class="h2" style="font-size:clamp(40px,4vw,60px)">The <em class="gold">Eternal</em> Gallery</h2>
     <p class="eyebrow">V &nbsp;—&nbsp; Gallery · Limited editions</p>
@@ -554,7 +554,7 @@ button{font-family:inherit;cursor:pointer}
       <li><span>ii.</span>Dramatic light, sharp contrast</li>
       <li><span>iii.</span>Figures that break through the frame</li>
     </ul>
-    <a class="btn" href="#koleksi">See the gallery</a>
+    <a class="btn" href="#gallery">See the gallery</a>
   </div>
 </section>
 
@@ -649,7 +649,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="assets/js/brandmarks.js?v=e7b78d901e" defer></script>
 <script src="assets/js/config.js?v=ad16822c8a"></script>
 <script src="assets/js/aeterna-chain.js?v=047336c00e"></script>
-<script src="assets/js/app.js?v=2cd7d636a0"></script>
+<script src="assets/js/app.js?v=e471c58741"></script>
 <script>
 { const d=document.getElementById('dust'); if(d && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   let h=''; for(let i=0;i<28;i++){ const s=(1+Math.random()*2.4).toFixed(1);
@@ -679,7 +679,7 @@ button{font-family:inherit;cursor:pointer}
   /* nav aktif + CTA lengket */
   const links=[...document.querySelectorAll('#navLinks a')];
   const secIO=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+x.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
-  ['akun','mining','altar','koleksi'].forEach(id=>{const el=document.getElementById(id); el&&secIO.observe(el);});
+  ['account','mining','altar','gallery'].forEach(id=>{const el=document.getElementById(id); el&&secIO.observe(el);});
   const cta=document.getElementById('stickyCta'), hero=document.querySelector('.hero'), tiket=document.getElementById('mining');
   let pastHero=false, atTiket=false; const upd=()=>cta.classList.toggle('show',pastHero&&!atTiket);
   new IntersectionObserver(([x])=>{pastHero=!x.isIntersecting;upd();}).observe(hero);

@@ -1,3 +1,5 @@
+// legacy anchors from the first launch week
+(() => { const m = { '#akun': '#account', '#koleksi': '#gallery' }; if (m[location.hash]) history.replaceState(null, '', m[location.hash]); })();
 /* =====================================================================
    AETERNA Chain: a proof-of-work L1 where every account is an ML-DSA-65 (post-quantum) account.
    Built from Minerva (MIT). No wallet extension: your key lives in this browser, encrypted, and signs
@@ -315,7 +317,7 @@ async function loadMintData() {
   }
 }
 async function mint(id, btn) {
-  if (!ACC.kit) { document.getElementById('akun').scrollIntoView({ behavior: 'smooth' }); return toast('Create an account first.', '', 5000); }
+  if (!ACC.kit) { document.getElementById('account').scrollIntoView({ behavior: 'smooth' }); return toast('Create an account first.', '', 5000); }
   if (gallery.minted[id] >= gallery.max[id]) return toast('This edition is sold out.', 'err');
   busy(btn, true, 'Signing…');
   try {
@@ -346,7 +348,7 @@ const nav = $('#nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
 $('#menuBtn').onclick = () => { const o = $('#navLinks').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
 document.querySelectorAll('#navLinks a').forEach((a) => a.onclick = () => $('#navLinks').classList.remove('open'));
-$('#walletBtn').onclick = () => document.getElementById('akun').scrollIntoView({ behavior: 'smooth' });
+$('#walletBtn').onclick = () => document.getElementById('account').scrollIntoView({ behavior: 'smooth' });
 
 renderArt(); renderContracts(); renderToken(); renderAccount(); loadMintData();
 refreshChain(); setInterval(refreshChain, 6000); setInterval(tickAge, 1000); setInterval(() => { if (ACC.kit) renderAccount(); }, 30000);
