@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorer · AETERNA</title>
+<meta name="description" content="Every AETERNA Chain block, miner and transaction, read live from the node.">
+<meta property="og:title" content="Explorer · AETERNA">
+<meta property="og:description" content="Every AETERNA Chain block, miner and transaction, read live from the node.">
+<meta property="og:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aeternachain.org/explorer/">
+<meta name="theme-color" content="#070504">
+<link rel="icon" type="image/png" href="/assets/img/t0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body data-page="explorer">
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/t3.png" alt="" width="38" height="38"><span>AETERNA</span></a>
+  <nav class="tabs" aria-label="Network pages">
+    <a data-tab="explorer" href="/explorer/">Explorer</a>
+    <a data-tab="bridge" href="/bridge/">Bridge</a>
+    <a data-tab="network" href="/network/">Network &amp; Supply</a>
+    <a data-tab="miners" href="/miners/">Miners</a>
+    <a data-tab="build" href="/build/">Build</a>
+    <a data-tab="verify" href="/verify/">Check it yourself</a>
+    <a data-tab="proof" href="/proof/">Proof</a>
+    <a data-tab="core" href="/core/">Core v1</a>
+    <a data-tab="roadmap" href="/roadmap/">Roadmap</a>
+  </nav>
+  <a class="home" href="/#mining">Mine</a>
+</header>
+<main>
+
+<p class="eyebrow">Explorer</p>
+<h1>Blocks and <em class="gold">accounts</em></h1>
+<p class="lead">Read straight from an AETERNA node. Look up a block number, a transaction hash or any post-quantum address.</p>
+<div class="cards reveal">
+  <div><p class="k">Height</p><div class="v" id="eHeight">—</div></div>
+  <div><p class="k">Block time (avg)</p><div class="v" id="eTime">—</div></div>
+  <div><p class="k">Difficulty</p><div class="v" id="eDiff">—</div></div>
+  <div><p class="k">Block reward</p><div class="v" id="eReward">—</div></div>
+  <div><p class="k">Transactions</p><div class="v" id="eTxs">—</div></div>
+  <div><p class="k">Base fee burned</p><div class="v" id="eBurn">—</div></div>
+</div>
+<h2>Look <em class="gold">up</em></h2>
+<form class="search" id="lookupForm"><input id="q" placeholder="block number · 0x… address · 0x… transaction hash" autocomplete="off" spellcheck="false"><button class="btn solid" type="submit">Look up</button></form>
+<div id="lookup"></div>
+<h2>Latest <em class="gold">blocks</em></h2>
+<div class="tbl"><table><thead><tr><th>Block</th><th>Age</th><th>Miner</th><th>Txs</th><th>Gas used</th><th>Reward</th><th>Burned</th></tr></thead><tbody id="blocks"><tr><td colspan="7">Loading…</td></tr></tbody></table></div>
+<h2>Top <em class="gold">miners</em></h2>
+<div class="tbl"><table><thead><tr><th>Miner</th><th>Blocks</th><th>Earned</th><th>Last block</th></tr></thead><tbody id="miners"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+
+</main>
+<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT)</span></footer>
+<script src="/assets/js/brandmarks.js" defer></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/aeterna-chain.js"></script>
+<script src="/assets/js/docs.js"></script>
+
+</body>
+</html>

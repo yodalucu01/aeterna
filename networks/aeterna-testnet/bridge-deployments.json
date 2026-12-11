@@ -1,0 +1,36 @@
+{
+  "chainId": 46638,
+  "deploymentMode": "genesis-native-bridge-contracts",
+  "noPermanentEOAAdmin": true,
+  "bridgeAdmin": "0xb8094752aDB9DB446E3cBe5548c6129Abe82fEE0",
+  "bridgeGuardian": "0xb8094752aDB9DB446E3cBe5548c6129Abe82fEE0",
+  "minervaBridgeContracts": {
+    "registry": "0x0000000000000000000000000000000000000301",
+    "guardianVerifier": "0x0000000000000000000000000000000000000302",
+    "nativeBridgeVault": "0x0000000000000000000000000000000000000303"
+  },
+  "config": {
+    "minervaChainId": "46638",
+    "remoteChains": [
+      {
+        "chainId": "46630",
+        "asset": "0xa1B4bF76e5C5ABcbfe15196e05199B2334A93f7e"
+      }
+    ],
+    "minBridgeAmountWei": "1000000000000000000",
+    "maxSingleTransferWei": "100000000000000000000000",
+    "dailyTransferCapWei": "500000000000000000000000",
+    "bridgeFeeBps": "30",
+    "expiryMarginSeconds": "900",
+    "guardianMode": "threshold",
+    "initialNativeLiquidityWei": "10000000000000000000000000",
+    "guardianGasBalanceWei": "1000000000000000000000",
+    "guardianScheme": "mldsa65",
+    "pqGuardianKeyHashes": [
+      "0x8d78d382e150e4714b1d3e303a4c5317ccd7ceffeb7293fe43f031f913c9cf2d",
+      "0x7af472b585a33cecbb147de00525a210e0bbb8857b8fd7bfe4cf7bde088d4517",
+      "0x129557db69caa0fb6835b2e106646a6b35818827d78ffd138325635a0ef5d2a5"
+    ],
+    "pqGuardianThreshold": "2"
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build · AETERNA</title>
+<meta name="description" content="RPC, chain id and the post-quantum transaction SDK for building on AETERNA Chain.">
+<meta property="og:title" content="Build · AETERNA">
+<meta property="og:description" content="RPC, chain id and the post-quantum transaction SDK for building on AETERNA Chain.">
+<meta property="og:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aeternachain.org/build/">
+<meta name="theme-color" content="#070504">
+<link rel="icon" type="image/png" href="/assets/img/t0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body data-page="build">
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/t3.png" alt="" width="38" height="38"><span>AETERNA</span></a>
+  <nav class="tabs" aria-label="Network pages">
+    <a data-tab="explorer" href="/explorer/">Explorer</a>
+    <a data-tab="bridge" href="/bridge/">Bridge</a>
+    <a data-tab="network" href="/network/">Network &amp; Supply</a>
+    <a data-tab="miners" href="/miners/">Miners</a>
+    <a data-tab="build" href="/build/">Build</a>
+    <a data-tab="verify" href="/verify/">Check it yourself</a>
+    <a data-tab="proof" href="/proof/">Proof</a>
+    <a data-tab="core" href="/core/">Core v1</a>
+    <a data-tab="roadmap" href="/roadmap/">Roadmap</a>
+  </nav>
+  <a class="home" href="/#mining">Mine</a>
+</header>
+<main>
+
+<p class="eyebrow">Build</p>
+<h1>Build on <em class="gold">AETERNA</em></h1>
+<p class="lead">AETERNA runs the Ethereum JSON-RPC and EVM (Shanghai). The difference: every transaction is type 0x4D, signed with ML-DSA-65, and is sent with <code>minerva_sendRawPQTransaction</code>.</p>
+<h2>Endpoints</h2>
+<div class="tbl"><table class="kv"><tbody>
+<tr><td>RPC</td><td class="mono" id="bRpc">https://aeternachain.org/rpc</td></tr>
+<tr><td>Chain id</td><td>46638 testnet · 46637 devnet · 46639 mainnet (not live)</td></tr>
+<tr><td>Explorer</td><td class="mono">https://aeternachain.org/explorer/</td></tr>
+<tr><td>Genesis</td><td class="mono">https://aeternachain.org/genesis.json</td></tr>
+<tr><td>Public RPC methods</td><td>Reads (eth_call, getBalance, getLogs, blocks, receipts…) and minerva_sendRawPQTransaction. Admin, personal and miner methods are not served</td></tr>
+</tbody></table></div>
+<h2>Send a transaction from <em class="gold">Node.js</em></h2>
+<pre class="code">npm install @minervaquantum/pq-native-tx
+
+import { generateMLDSA65KeyPair, deriveMinervaPQAccountAddress,
+  signMinervaPQTxV1, MINERVA_ZERO_HASH } from "@minervaquantum/pq-native-tx";
+
+const RPC = "https://aeternachain.org/rpc";
+const rpc = async (method, params) => (await (await fetch(RPC, { method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json()).result;
+
+const key = generateMLDSA65KeyPair(process.env.AETERNA_SEED);   // 32-byte hex seed, keep secret
+const from = deriveMinervaPQAccountAddress(key.publicKey, MINERVA_ZERO_HASH);
+const nonce = BigInt(await rpc("eth_getTransactionCount", [from, "pending"]));
+const base = BigInt((await rpc("eth_getBlockByNumber", ["latest", false])).baseFeePerGas);
+
+const { rawTransaction } = signMinervaPQTxV1({
+  chainId: 46638, nonce, gas: 30000n,
+  gasTipCap: 1_000_000_000n, gasFeeCap: base * 2n + 1_000_000_000n,
+  factorySalt: MINERVA_ZERO_HASH, to: "0x…", value: 10n ** 18n, data: "0x",
+  pqPublicKey: key.publicKey, pqPrivateKey: key.privateKey });
+
+console.log(await rpc("minerva_sendRawPQTransaction", [rawTransaction]));</pre>
+<h2>Contracts</h2>
+<div class="tbl"><table class="kv"><tbody>
+<tr><td>EVM</td><td>Compile for Shanghai (PUSH0 yes, Cancun opcodes no)</td></tr>
+<tr><td>Deploy</td><td>Same transaction with <code>to</code> left out and the bytecode as <code>data</code></td></tr>
+<tr><td>Verify signatures in a contract</td><td>ML-DSA-65 precompile at 0x…4D00, transaction context at 0x…4D01</td></tr>
+<tr><td>Example</td><td>The gallery on the home page is a contract deployed this way</td></tr>
+</tbody></table></div>
+<p class="fine">The SDK is Minerva's MIT-licensed package; AETERNA uses the same transaction format with its own chain id, so signatures cannot be replayed between the two chains.</p>
+
+</main>
+<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT)</span></footer>
+<script src="/assets/js/brandmarks.js" defer></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/aeterna-chain.js"></script>
+<script src="/assets/js/docs.js"></script>
+
+</body>
+</html>

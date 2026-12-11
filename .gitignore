@@ -1,0 +1,7 @@
+node_modules/
+*.env
+!bridge/relayer.env.example
+secrets/
+panel-data/
+index-state.json
+*.log

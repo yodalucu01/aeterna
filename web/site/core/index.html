@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core v1 · AETERNA</title>
+<meta name="description" content="What AETERNA Chain does today, feature by feature, compared with Minerva.">
+<meta property="og:title" content="Core v1 · AETERNA">
+<meta property="og:description" content="What AETERNA Chain does today, feature by feature, compared with Minerva.">
+<meta property="og:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aeternachain.org/core/">
+<meta name="theme-color" content="#070504">
+<link rel="icon" type="image/png" href="/assets/img/t0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body data-page="core">
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/t3.png" alt="" width="38" height="38"><span>AETERNA</span></a>
+  <nav class="tabs" aria-label="Network pages">
+    <a data-tab="explorer" href="/explorer/">Explorer</a>
+    <a data-tab="bridge" href="/bridge/">Bridge</a>
+    <a data-tab="network" href="/network/">Network &amp; Supply</a>
+    <a data-tab="miners" href="/miners/">Miners</a>
+    <a data-tab="build" href="/build/">Build</a>
+    <a data-tab="verify" href="/verify/">Check it yourself</a>
+    <a data-tab="proof" href="/proof/">Proof</a>
+    <a data-tab="core" href="/core/">Core v1</a>
+    <a data-tab="roadmap" href="/roadmap/">Roadmap</a>
+  </nav>
+  <a class="home" href="/#mining">Mine</a>
+</header>
+<main>
+
+<p class="eyebrow">Core v1</p>
+<h1>What is <em class="gold">real</em> today</h1>
+<p class="lead">AETERNA Chain is a fork of Minerva's node (CoreGeth, MIT licence) with its own chain ids, genesis and network. Every row says what state it is in. <span class="tag live">Live</span> runs on the public network, <span class="tag live">Testnet</span> runs on the devnet and is tested, <span class="tag planned">Planned</span> is not built yet.</p>
+<div class="tbl"><table><thead><tr><th>Feature</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Proof-of-work chain (Ethash)</td><td><span class="tag live">Testnet</span></td><td>Chain 46638 (devnet 46637), mining, difficulty retarget every block toward 12 s</td></tr>
+<tr><td>ML-DSA-65 accounts only</td><td><span class="tag live">Testnet</span></td><td>Only type 0x4D transactions are accepted; a legacy ECDSA transaction is refused by the node</td></tr>
+<tr><td>Replay protection</td><td><span class="tag live">Testnet</span></td><td>A transaction signed for another Minerva-family chain id is refused as invalid sender</td></tr>
+<tr><td>ML-DSA-65 precompile</td><td><span class="tag live">Testnet</span></td><td>0x…4D00 verifies signatures for contracts; 0x…4D01 exposes the transaction context</td></tr>
+<tr><td>Account factory and registries</td><td><span class="tag live">Testnet</span></td><td>System contracts 0x0201 to 0x0205 exist from block 0; the migration reserve holds 1,000,000 like Minerva's</td></tr>
+<tr><td>Emission</td><td><span class="tag live">Testnet</span></td><td>1 AETERNA per block, halving every 10,500,000 blocks, 21,000,000 in all</td></tr>
+<tr><td>Base fee split</td><td><span class="tag live">Testnet</span></td><td>70% burned, 30% to the block's miner, enforced in consensus</td></tr>
+<tr><td>Contracts on chain</td><td><span class="tag live">Testnet</span></td><td>Gallery contract deployed by a post-quantum account; mints split 70% burn, 30% miner</td></tr>
+<tr><td>Browser accounts</td><td><span class="tag live">Testnet</span></td><td>Key made in the browser, encrypted Recovery Kit, transfers and mints signed in the page</td></tr>
+<tr><td>Explorer, supply statement, checks</td><td><span class="tag live">Testnet</span></td><td>This site, counted block by block from the node</td></tr>
+<tr><td>Public testnet (46638)</td><td><span class="tag live">Testnet</span></td><td>One public node mines today; more nodes and outside miners can join with the genesis file</td></tr>
+<tr><td>Mainnet (46639)</td><td><span class="tag planned">Planned</span></td><td>After the testnet has run without resets, on dedicated servers</td></tr>
+<tr><td>Bridge to Robinhood Chain</td><td><span class="tag live">Testnet</span></td><td>Minerva Bridge contracts: 0x0301 to 0x0303 at genesis (ML-DSA-65 guardians, 2 of 3), 7 contracts on Robinhood Chain testnet, relayer with fast lane. Mainnet side waits for the token</td></tr>
+<tr><td>Desktop wallet</td><td><span class="tag planned">Planned</span></td><td>Fork of Minerva Wallet with AETERNA networks</td></tr>
+<tr><td>External audit</td><td><span class="tag planned">Not yet</span></td><td>Neither the node changes nor the contracts have been reviewed by a third party</td></tr>
+</tbody></table></div>
+
+</main>
+<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT)</span></footer>
+<script src="/assets/js/brandmarks.js" defer></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/aeterna-chain.js"></script>
+<script src="/assets/js/docs.js"></script>
+
+</body>
+</html>

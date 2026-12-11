@@ -1,0 +1,9 @@
+{
+  "name": "aeterna-site",
+  "private": true,
+  "type": "module",
+  "description": "AETERNA site server: RPC proxy, indexer, faucet, bridge proxies, owner panel, /proof",
+  "scripts": { "start": "node server.mjs 5720", "build": "node build-site.cjs && node make-pages.cjs && node make-owner.cjs" },
+  "dependencies": { "@minervaquantum/pq-native-tx": "0.1.2", "ethers": "^6.17.0" },
+  "license": "MIT"
+}

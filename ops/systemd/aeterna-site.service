@@ -1,0 +1,16 @@
+[Unit]
+Description=AETERNA site (static + /rpc proxy + indexer + testnet faucet)
+After=aeterna-node.service
+[Service]
+User=root
+WorkingDirectory=/opt/aeterna/web
+Environment=NODE_RPC=http://127.0.0.1:8745 GENESIS=/opt/aeterna/testnet-genesis.json INDEX_FILE=/var/lib/aeterna/index-testnet.json FAUCET_SEED_FILE=/etc/aeterna/operator.seed TRUST_PROXY=1 HOST=127.0.0.1
+Environment=BRIDGE_REMOTE_RPC=https://rpc.testnet.chain.robinhood.com BRIDGE_RELAYER_URL=http://127.0.0.1:18700
+Environment=AETERNA_OWNER_WALLETS=0x6c6aa1ee67d02b99947c64046bcb06ab634ab53f PANEL_DIR=/var/lib/aeterna/panel
+ExecStart=/usr/bin/node /opt/aeterna/web/server.mjs 5730
+Nice=10
+MemoryMax=300M
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

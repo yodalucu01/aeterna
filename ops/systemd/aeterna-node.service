@@ -1,0 +1,17 @@
+[Unit]
+Description=AETERNA testnet node (chain 46638, mining 1 thread)
+After=network-online.target
+[Service]
+User=root
+ExecStart=/opt/aeterna/bin/aeterna-geth --datadir /var/lib/aeterna/testnet --networkid 46638 \
+  --http --http.addr 127.0.0.1 --http.port 8745 --http.api eth,net,web3,minerva,txpool --http.vhosts localhost,127.0.0.1 \
+  --port 30403 --maxpeers 25 --nat extip:203.194.113.116 --cache 128 \
+  --mine --miner.threads 1 --miner.etherbase 0x40c0bc973905c6be5fe861c36620753c786ddc65 --ethash.dagdir /var/lib/aeterna/ethash --ethash.dagsondisk 1 --verbosity 2
+Nice=15
+CPUQuota=60%
+MemoryHigh=1700M
+MemoryMax=2000M
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

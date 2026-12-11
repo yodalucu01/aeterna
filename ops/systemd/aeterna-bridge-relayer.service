@@ -1,0 +1,19 @@
+[Unit]
+Description=AETERNA testnet bridge relayer (Minerva bridge relayer, AETERNA 46638 <-> Robinhood testnet 46630)
+After=network-online.target aeterna-node.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/aeterna/bridge-relayer.env
+EnvironmentFile=/etc/aeterna/bridge-testnet.env
+WorkingDirectory=/opt/aeterna/relayer
+ExecStart=/usr/bin/node /opt/aeterna/relayer/relayer.mjs
+Restart=always
+RestartSec=5
+Nice=10
+MemoryHigh=200M
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target

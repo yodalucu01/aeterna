@@ -1,0 +1,54 @@
+diff --git a/clients/minerva-node/coregeth/cmd/geth/main.go b/clients/minerva-node/coregeth/cmd/geth/main.go
+index a6d64da..254f9e5 100644
+--- a/clients/minerva-node/coregeth/cmd/geth/main.go
++++ b/clients/minerva-node/coregeth/cmd/geth/main.go
+@@ -49,7 +49,7 @@ import (
+ )
+ 
+ const (
+-	clientIdentifier   = "core" // Client identifier to advertise over the network
++	clientIdentifier   = "aeterna" // Client identifier to advertise over the network
+ 	databaseIdentifier = "geth" // Client identifier to be used by the database
+ )
+ 
+diff --git a/clients/minerva-node/coregeth/cmd/geth/minervacmd.go b/clients/minerva-node/coregeth/cmd/geth/minervacmd.go
+index 8ddd041..9acc5a1 100644
+--- a/clients/minerva-node/coregeth/cmd/geth/minervacmd.go
++++ b/clients/minerva-node/coregeth/cmd/geth/minervacmd.go
+@@ -31,7 +31,7 @@ var (
+ 	}
+ 	doctorNetworkFlag = &cli.StringFlag{
+ 		Name:  "network",
+-		Usage: "Expected network profile: minerva-devnet, minerva-testnet or minerva-mainnet (checks the chain id)",
++		Usage: "Expected network profile: aeterna-devnet, aeterna-testnet, aeterna-mainnet (or minerva-*) (checks the chain id)",
+ 	}
+ 	doctorGenesisFlag = &cli.StringFlag{
+ 		Name:  "genesis",
+@@ -94,6 +94,9 @@ var minervaExpectedChainIDs = map[string]uint64{
+ 	"minerva-devnet":  77137,
+ 	"minerva-testnet": 77138,
+ 	"minerva-mainnet": 77139,
++	"aeterna-devnet":  46637,
++	"aeterna-testnet": 46638,
++	"aeterna-mainnet": 46639,
+ }
+ 
+ type doctorLevel string
+@@ -336,7 +339,7 @@ func evaluateMinervaDoctor(f doctorFacts) []doctorCheck {
+ 	case profile != "":
+ 		add(doctorPass, "chain-id", "%d (%s)", chainID, profile)
+ 	default:
+-		add(doctorWarn, "chain-id", "%d is not a Minerva chain id (77137 devnet, 77138 testnet, 77139 mainnet)", chainID)
++		add(doctorWarn, "chain-id", "%d is not an AETERNA chain id (46637 devnet, 46638 testnet, 46639 mainnet) or a Minerva one (77137, 77138, 77139)", chainID)
+ 	}
+ 	if f.NetworkID != "" && f.NetworkID != f.ChainID.String() {
+ 		add(doctorWarn, "network-id", "net_version %s differs from chain id %d", f.NetworkID, chainID)
+@@ -440,7 +443,7 @@ func evaluateMinervaDoctor(f doctorFacts) []doctorCheck {
+ 		switch {
+ 		case f.PeerCount > 0:
+ 			add(doctorPass, "peers", "%d connected", f.PeerCount)
+-		case chainID == minervaExpectedChainIDs["minerva-devnet"]:
++		case chainID == minervaExpectedChainIDs["minerva-devnet"] || chainID == minervaExpectedChainIDs["aeterna-devnet"]:
+ 			add(doctorInfo, "peers", "none (single-node devnet)")
+ 		default:
+ 			add(doctorWarn, "peers", "none; check --bootnodes, the P2P port and NAT")

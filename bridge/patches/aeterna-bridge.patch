@@ -1,0 +1,25 @@
+--- a/scripts/minerva/install-native-bridge-genesis.mjs
++++ b/scripts/minerva/install-native-bridge-genesis.mjs
+@@ -29,7 +29,10 @@
+ const chainIds = {
+   "minerva-devnet": 77137,
+   "minerva-testnet": 77138,
+-  "minerva-mainnet": 77139,
++  "minerva-mainnet": 77139,
++  "aeterna-devnet": 46637,
++  "aeterna-testnet": 46638,
++  "aeterna-mainnet": 46639,
+   devnet: 77137,
+   testnet: 77138,
+   mainnet: 77139,
+--- a/scripts/minerva/deploy-native-bridge.mjs
++++ b/scripts/minerva/deploy-native-bridge.mjs
+@@ -29,7 +29,7 @@
+ );
+ const pq = await import(pathToFileURL(resolve(rootDir, "packages/minerva-pq-tx/dist/index.js")).href);
+ 
+-const networks = { 77137: "minerva-devnet", 77138: "minerva-testnet", 77139: "minerva-mainnet" };
++const networks = { 77137: "minerva-devnet", 77138: "minerva-testnet", 77139: "minerva-mainnet", 46637: "aeterna-devnet", 46638: "aeterna-testnet", 46639: "aeterna-mainnet" };
+ const broadcast = process.argv.includes("--broadcast");
+ const envFile = resolve(argValue("--env-file") ?? process.env.MINERVA_BRIDGE_ENV_FILE ?? resolve(rootDir, ".env.testnet.local"));
+ 

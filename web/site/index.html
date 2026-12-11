@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AETERNA · A post-quantum proof-of-work Layer 1</title>
+<meta name="description" content="AETERNA is a mineable Layer 1 where every account is post-quantum: only ML-DSA-65 (NIST FIPS 204) transactions are accepted. 70% of every base fee is burned, 30% pays the miner.">
+<link rel="canonical" href="https://aeternachain.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aeternachain.org/">
+<meta property="og:site_name" content="AETERNA">
+<meta property="og:title" content="AETERNA · A chain where every account is post-quantum">
+<meta property="og:description" content="A mineable Layer 1 that accepts only ML-DSA-65 signatures. 70% of every base fee burned, 30% to miners.">
+<meta property="og:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AETERNA · A chain where every account is post-quantum">
+<meta name="twitter:description" content="A mineable Layer 1 that accepts only ML-DSA-65 signatures. 70% of every base fee burned, 30% to miners.">
+<meta name="twitter:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta name="theme-color" content="#070504">
+<link rel="icon" type="image/png" href="assets/img/t0.png">
+<link rel="apple-touch-icon" href="assets/img/t1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sakral, mewah, hening — seperti ruang museum malam hari
+   IDEA   patung emas di ruang gelap, disorot satu cahaya dari atas
+   PICTURE patung emas berhalo sebagai pusat; fresko tampil seperti dilapisi emas
+   COLOUR hitam pekat + emas cair (gradasi metalik) + gading
+   TYPE   Jost tipis berjarak lebar untuk nama, Cormorant miring untuk suara */
+:root{
+  --ink:#070504; --ink-2:#0d0a07; --ink-3:#16110b;
+  --ivory:#f5ecda; --ivory-2:#ece1cb; --muted:#bfae8c; --muted-2:#9d8d6f; --muted-3:#7d6f57;
+  --gold:#c8a25e; --gold-2:#e2c58a; --gold-3:#a8844a; --line:rgba(200,162,94,.22); --line-2:rgba(226,197,138,.45);
+  --ok:#9cc59a; --bad:#d9796b;
+  --metal:linear-gradient(176deg,#fff3d6 0%,#ecd096 22%,#c8a25e 42%,#8a6630 56%,#e2c58a 72%,#f6e3b8 86%,#b38b4a 100%);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --pad:clamp(22px,5vw,56px); --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--ivory-2);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--gold-2);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold-2);outline-offset:4px}
+.gold{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.46em;text-transform:uppercase;color:var(--gold)}
+.h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1.04;color:var(--ivory)}
+.h2 em{font-style:italic}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--line-2);background:transparent;color:var(--ivory-2);padding:15px 30px;font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;transition:all .5s var(--ease);position:relative;overflow:hidden}
+.btn:hover:not(:disabled){border-color:var(--gold-2);color:var(--ink);background:var(--gold-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.solid{background:var(--metal);background-size:100% 160%;border-color:transparent;color:#1a120a;font-weight:500}
+.btn.solid:hover:not(:disabled){background-position:0 60%;color:#1a120a;box-shadow:0 0 40px rgba(226,197,138,.35)}
+.ul{background:linear-gradient(var(--gold-2),var(--gold-2)) 0 100%/0 1px no-repeat;transition:background-size .5s;padding-bottom:4px}
+.ul:hover{background-size:100% 1px}
+.mark{width:22px;height:22px;stroke:var(--gold-2);fill:none;stroke-width:1}
+.halo-div{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 var(--pad)}
+.halo-div i{flex:1;max-width:280px;height:1px;background:linear-gradient(90deg,transparent,var(--line-2))}
+.halo-div i:last-child{background:linear-gradient(270deg,transparent,var(--line-2))}
+.halo-div span{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;box-shadow:0 0 24px rgba(226,197,138,.18)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+@keyframes pulse{0%,100%{transform:scaleY(.3);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{from{background-position:0 0}to{background-position:0 160%}}
+.rise{animation:rise 1.5s var(--ease) both}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<style>
+[hidden]{display:none!important}
+@media (min-width:881px){.nav .brand{order:-1;justify-self:start}.nav .nav-links{justify-content:center}}
+.soon{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-3)}
+.meter{height:3px;background:rgba(200,162,94,.14);margin-top:12px}
+.meter i{display:block;height:100%;width:0;background:var(--bad);transition:width .4s var(--ease),background .4s}
+.meter i[data-s="2"]{background:#c8a25e}.meter i[data-s="3"],.meter i[data-s="4"]{background:var(--ok)}
+.hashline{margin:16px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.06em;color:var(--gold-2);min-height:1em}
+.mine-card{position:relative;overflow:hidden;transition:box-shadow .8s var(--ease)}
+.mine-card.running{box-shadow:0 0 60px rgba(226,197,138,.12) inset}
+.mine-card.running::before{content:"";position:absolute;left:-40%;top:0;width:40%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);animation:sweep 2.2s linear infinite}
+@keyframes sweep{to{left:100%}}
+.modal-card .fine{margin:10px 0 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:13px!important;word-break:break-all;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn.ghost{border-color:transparent;color:var(--muted-2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lead-s{margin:0;font-size:16px;color:var(--muted)}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center;font-size:15px;color:var(--muted)}
+.steps li::before{content:counter(s);width:26px;height:26px;flex:none;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;font-size:12px;color:var(--muted-2)}
+.steps li.ok{color:var(--ivory)}
+.steps li.ok::before{content:"✓";border-color:var(--gold-2);color:var(--gold-2);background:rgba(200,162,94,.12)}
+.field{display:grid;gap:8px;margin:14px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2)}
+.field input{background:transparent;border:1px solid var(--line-2);color:var(--ivory);padding:14px 16px;font:inherit;font-size:16px;letter-spacing:0;text-transform:none}
+.field input:focus{outline:none;border-color:var(--gold-2)}
+.ca-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--line-2);color:var(--ivory-2)}
+.ca-chip span{font-size:10px;letter-spacing:.3em;color:var(--gold)}
+.ca-chip code{font-size:12px}
+@media (max-width:880px){.ca-chip{display:none}}
+.mine{max-width:1280px;margin:0 auto;padding:150px var(--pad) 130px}
+@media (max-width:760px){.mine{padding:96px var(--pad) 80px}.mine-grid,.visit-grid{margin-top:40px;gap:36px}.mine-stats{gap:22px 16px}.mine-stats .chain-v{font-size:22px}.altar-grid{margin-top:40px}}
+.mine-head{max-width:820px}
+.mine-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,30vw,420px);gap:clamp(32px,5vw,80px);align-items:center}
+.mine-coin{position:relative;margin:0;aspect-ratio:1;display:grid;place-items:center}
+.mine-coin video,.mine-coin img{position:relative;width:100%;height:auto;grid-area:1/1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) brightness(1.14) saturate(1.06)}
+.mine-coin .coin-still{display:none}
+.mine-coin .coin-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(231,180,90,.32) 0%,rgba(200,140,60,.1) 42%,transparent 70%);filter:blur(10px);animation:coinGlow 6s ease-in-out infinite}
+.mine-coin figcaption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.mine-coin figcaption span{color:var(--gold-2)}.mine-coin figcaption i{font-style:normal}@media (max-width:860px){.mine-coin figcaption i{display:none}}
+@keyframes coinGlow{50%{opacity:.6;transform:scale(.96)}}
+@keyframes coinFloat{50%{transform:translateY(-10px) rotate(-2deg)}}
+.no-alpha-video .mine-coin video{display:none}.no-alpha-video .mine-coin .coin-still{display:block;animation:coinFloat 6s ease-in-out infinite}
+@media (max-width:860px){.mine-top{grid-template-columns:1fr}.mine-coin{order:-1;width:min(62vw,300px);margin:0 auto 8px}}
+@media (prefers-reduced-motion:reduce){.mine-coin video{display:none}.mine-coin .coin-still{display:block;animation:none}.mine-coin .coin-glow{animation:none}}
+.mine-head .lead{margin:28px 0 0;font-size:18px;line-height:1.8;color:var(--muted)}
+.mine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;margin-top:64px;align-items:start}
+.mine-card{border:1px solid transparent;border-image:var(--metal) 1;padding:clamp(28px,3vw,44px);background:linear-gradient(180deg,rgba(200,162,94,.08),rgba(200,162,94,0))}
+.mine-stats{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;margin-bottom:32px}
+.mine-stats .chain-v{font-size:26px}
+.mine-card .btn{width:100%}
+.mine-rules li{line-height:1.6}
+.altar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.altar-grid>div{background:var(--ink-2);padding:36px 34px}
+.altar-grid .big{font-size:clamp(34px,3.4vw,48px)}
+.altar-grid small{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;color:var(--muted-3)}
+.foot .news{align-items:flex-start}
+.doclinks{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase}.doclinks a{color:var(--gold-2)}
+.contracts{list-style:none;margin:0;padding:0;flex:1 1 420px;max-width:620px;display:grid;gap:0;border-top:1px solid var(--line)}
+.contracts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.contracts em{font-style:normal;color:var(--muted-3)}
+.contracts .mono{font-size:13px!important}
+.cmd{margin:0;padding:16px 18px;border:1px solid var(--line-2);background:rgba(0,0,0,.35);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:var(--ivory-2);white-space:pre-wrap;word-break:break-all}
+.acct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.acct-grid .v{margin:6px 0 0;font-size:20px}.acct .addr{margin:6px 0 0}.link{background:none;border:0;color:var(--gold-2);cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:0 0 0 8px}
+@media (max-width:560px){.acct-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 7.2L21 12l-7.2 1.8L12 21l-1.8-7.2L3 12l7.2-1.8z"/></symbol>
+</svg>
+
+
+<!-- PRELOADER -->
+<style>
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--ink);transition:opacity 1s var(--ease),visibility 1s}
+.loader.done{opacity:0;visibility:hidden}
+.loader div{display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader img{height:96px;width:auto;animation:breathe 2.4s ease-in-out infinite}
+.loader span{font-size:13px;letter-spacing:.6em;padding-left:.6em;color:var(--ivory)}
+.loader i{display:block;width:160px;height:1px;background:var(--line);overflow:hidden;position:relative}
+.loader i::after{content:"";position:absolute;inset:0;background:var(--metal);transform:translateX(-100%);animation:load 1.6s var(--ease) forwards}
+@keyframes load{to{transform:none}}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><div><img src="assets/img/t2.png" alt=""><span>AETERNA</span><i></i></div></div>
+
+<!-- NAV -->
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:22px clamp(22px,4vw,56px);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,5,4,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:12px;padding-bottom:12px;border-bottom-color:var(--line)}
+.nav-links{display:flex;gap:clamp(16px,2.4vw,36px);font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.nav-links a{color:var(--ivory-2);transition:color .4s}
+.nav-links a.active{color:var(--gold-2);background-size:100% 1px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ivory)}
+.brand img{height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(226,197,138,.3)) drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.brand span{font-weight:400;letter-spacing:.5em;font-size:14px}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.wallet-btn{min-height:44px;padding:11px 20px}
+.wallet-btn .dot{width:7px;height:7px;border-radius:50%;background:var(--muted-3)}
+.wallet-btn.on .dot{background:var(--ok)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);width:44px;height:44px;color:var(--ivory);align-items:center;justify-content:center}
+@media (max-width:880px){
+  .nav{grid-template-columns:1fr auto}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,5,4,.97);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:20px var(--pad);border-top:1px solid var(--line)}
+  .menu-btn{display:inline-flex}
+  .brand{order:-1}
+  .brand img{height:38px}
+  .wallet-btn .label{display:none}
+}
+</style>
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <div class="nav-links" id="navLinks">
+    <a class="ul" href="#akun">Account</a>
+    <a class="ul" href="#mining">Mining</a>
+    <a class="ul" href="#altar">Burn</a>
+    <a class="ul" href="#koleksi">Gallery</a>
+    <a class="ul" href="/bridge/">Bridge</a>
+    <a class="ul" href="/explorer/">Explorer</a>
+  </div>
+  <a class="brand" href="#top" aria-label="AETERNA, back to top"><img src="assets/img/t3.png" alt="" width="46" height="46"><span>AETERNA</span></a>
+  <div class="nav-right">
+    <button class="ca-chip" id="caChip" type="button" hidden title="Copy contract address"><span>CA</span><code>—</code></button>
+    <button class="btn wallet-btn" id="walletBtn" type="button" aria-label="Connect wallet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 10h18M16 14.5h2"/></svg><i class="dot" aria-hidden="true"></i><span class="label" id="walletLabel">Connect Wallet</span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;padding:110px clamp(22px,5vw,88px) 70px;background:radial-gradient(ellipse 60% 70% at 72% 45%,rgba(120,86,38,.28),transparent 70%),var(--ink)}
+.hero-text{position:relative;z-index:2;max-width:640px}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.hero-eyebrow i{width:48px;height:1px;background:var(--gold-2)}
+.hero h1{margin:0;font-weight:200;font-size:clamp(52px,7vw,116px);line-height:.92;letter-spacing:.12em;animation:rise 1.5s var(--ease) .4s both,sheen 9s linear infinite alternate}
+.hero-sub{margin:26px 0 0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(24px,2.5vw,36px);color:var(--ivory)}
+.hero-desc{margin:20px 0 0;max-width:460px;font-size:17px;line-height:1.75;color:var(--muted)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2)}
+.hero-meta b{display:block;margin-top:8px;font-family:var(--serif);font-size:20px;letter-spacing:.02em;text-transform:none;font-weight:400;color:var(--ivory)}
+.hero-art{position:relative;align-self:stretch;display:grid;place-items:center;min-height:520px}
+.hero-art .glow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,197,138,.22),rgba(226,197,138,0) 62%);animation:breathe 7s ease-in-out infinite}
+.hero-art img{position:relative;will-change:transform;transition:transform .9s var(--ease);width:min(100%,760px);aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);animation:rise 1.8s var(--ease) .2s both}
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#f6e3b8;box-shadow:0 0 8px #e2c58a;opacity:.7;animation:float linear infinite}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-2)}
+.scroll-cue i{width:1px;height:46px;background:var(--gold-2);transform-origin:top;animation:pulse 2.4s ease-in-out infinite}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:96px;text-align:center}
+  .hero-art{order:-1;min-height:0;margin:0 auto -6px;width:min(88vw,440px)}
+  .hero-eyebrow i{display:none}
+  .hero h1{font-size:clamp(48px,14vw,90px);letter-spacing:.1em;padding-left:.1em}
+  .hero-text{margin:0 auto}
+  .hero-eyebrow,.hero-cta,.hero-meta{justify-content:center}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .scroll-cue{display:none}
+}
+</style>
+<header class="hero" id="top">
+  <div class="dust" aria-hidden="true" id="dust"></div>
+  <div class="hero-text">
+    <div class="hero-eyebrow rise" style="animation-delay:.2s"><i></i><p class="eyebrow">Post-Quantum Layer 1 · Proof of Work</p></div>
+    <h1 class="gold">AETERNA</h1>
+    <p class="hero-sub rise" style="animation-delay:.7s">A chain where every account is post-quantum</p>
+    <p class="hero-desc rise" style="animation-delay:.85s">AETERNA is its own mineable blockchain. The chain accepts only transactions signed with ML-DSA-65 (NIST FIPS 204): ordinary ECDSA wallets are refused at the protocol. 70% of every base fee is burned, 30% pays the miner.</p>
+    <div class="hero-cta rise" style="animation-delay:1s">
+      <a class="btn solid" href="#akun">Create account</a>
+      <a class="btn" href="#mining">Start mining</a>
+      <a class="btn" id="buyLink" href="#" target="_blank" rel="noopener" hidden>Buy</a>
+    </div>
+    <div class="hero-meta rise" style="animation-delay:1.15s">
+      <span>Signatures<b>ML-DSA-65</b></span>
+      <span>Consensus<b>Proof of Work</b></span>
+      <span>Base fee<b>70% burned</b></span>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true" id="heroArt">
+    <div class="glow"></div>
+    <img src="assets/img/hero-aeterna.webp" alt="" fetchpriority="high">
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+</header>
+
+<!-- ARTISTS -->
+<style>
+.hero h1{background-size:100% 220%}
+.artists{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;overflow:hidden;font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.8vw,25px);color:var(--muted);background:linear-gradient(180deg,var(--ink-2),var(--ink));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.artists .track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.artists:hover .track{animation-play-state:paused}
+.artists .set{display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.artists svg{width:12px;height:12px;fill:var(--gold);flex:none}
+</style>
+<div class="artists" aria-label="Artists in the collection"><div class="track"><div class="set"><span>Peter Paul Rubens</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Raphael</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Giulio Romano</span><svg aria-hidden="true"><use href="#spark"/></svg><span>James Thornhill</span><svg aria-hidden="true"><use href="#spark"/></svg><span>François Lemoyne</span><svg aria-hidden="true"><use href="#spark"/></svg></div><div class="set" aria-hidden="true"><span>Peter Paul Rubens</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Raphael</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Giulio Romano</span><svg aria-hidden="true"><use href="#spark"/></svg><span>James Thornhill</span><svg aria-hidden="true"><use href="#spark"/></svg><span>François Lemoyne</span><svg aria-hidden="true"><use href="#spark"/></svg></div></div></div>
+
+<!-- CHAIN LIVE -->
+<style>
+.chain{max-width:1400px;margin:0 auto;padding:56px var(--pad) 0}
+.chain-box{border:1px solid var(--line);display:grid;grid-template-columns:minmax(220px,1.2fr) repeat(5,minmax(0,1fr));background:linear-gradient(180deg,rgba(22,17,11,.8),rgba(7,5,4,.4))}
+.chain-box>div{padding:26px 28px;border-left:1px solid var(--line)}
+.chain-box>div:first-child{border-left:0}
+.chain-k{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2);margin:0 0 10px}
+.chain-v{font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--ivory);font-variant-numeric:tabular-nums}
+.chain-v small{display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;color:var(--muted-2);margin-left:6px}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--muted-3)}
+.live.ok i{background:var(--ok);animation:blink 2s infinite}
+.live.err i{background:var(--bad)}
+@media (max-width:1000px){.chain-box{grid-template-columns:repeat(2,minmax(0,1fr))}.chain-box>div{border-left:0;border-top:1px solid var(--line)}.chain-box>div:first-child{grid-column:1/-1;border-top:0}.chain-box>div:nth-child(odd):not(:first-child){border-left:1px solid var(--line)}}
+</style>
+<section class="chain" aria-label="Live AETERNA Chain data">
+  <div class="chain-box">
+    <div>
+      <p class="chain-k">AETERNA Chain</p>
+      <div class="live" id="liveState"><i aria-hidden="true"></i><span id="liveText">Connecting…</span></div>
+      <p class="chain-k" style="margin:14px 0 0;letter-spacing:.14em;text-transform:none" id="netName">—</p>
+    </div>
+    <div><p class="chain-k">Latest block</p><div class="chain-v" id="cBlock">—</div></div>
+    <div><p class="chain-k">Last block</p><div class="chain-v" id="cAge">—</div></div>
+    <div><p class="chain-k">Burned</p><div class="chain-v" id="cBurned">—</div></div>
+    <div><p class="chain-k">Supply</p><div class="chain-v" id="cSupply">—</div></div>
+    <div><p class="chain-k">Network hashrate</p><div class="chain-v" id="cHash">—</div></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<style>
+.intro{max-width:1280px;margin:0 auto;padding:150px var(--pad) 130px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:72px;align-items:end}
+.intro .h2{font-size:clamp(44px,5vw,76px);line-height:1.02;margin-top:30px}
+.intro-text{font-size:18px;line-height:1.8;color:var(--muted);max-width:480px}
+.intro-text p{margin:0 0 22px}
+.drop{float:left;font-family:var(--serif);font-size:80px;line-height:.8;padding:8px 12px 0 0}
+</style>
+<section class="intro">
+  <div class="reveal">
+    <p class="eyebrow">I &nbsp;—&nbsp; Prolog</p>
+    <h2 class="h2">Built to outlast the day <em class="gold">today's keys break.</em></h2>
+  </div>
+  <div class="intro-text reveal">
+    <p><span class="drop gold">A</span> large enough quantum computer will break ECDSA, the signature that guards almost every crypto wallet today. On most chains that means every account at once. AETERNA removes ECDSA from the chain itself.</p>
+    <p>Every AETERNA account is bound to an ML-DSA-65 key from the first block. The node checks that signature for every transaction; there is no other way in. Your key is made in your browser and never leaves it.</p>
+    <p>New coins come only from mining. One coin per block, halving every 10.5 million blocks: 21 million in all.</p>
+  </div>
+</section>
+
+<div class="halo-div" aria-hidden="true"><i></i><span><svg class="mark" style="width:14px;height:14px"><use href="#star"/></svg></span><i></i></div>
+
+<!-- HOW IT WORKS -->
+<style>
+.how{max-width:1280px;margin:0 auto;padding:40px var(--pad) 150px}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:60px}
+.how-grid>div{background:var(--ink);padding:40px 36px;position:relative;transition:background .6s}
+.how-grid>div:hover{background:var(--ink-3)}
+.how-n{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1;margin-bottom:26px}
+.how-grid h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ivory)}
+.how-grid p{margin:0;font-size:15.5px;line-height:1.75;color:var(--muted)}
+.how-grid a{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+</style>
+<section class="how" aria-labelledby="howTitle">
+  <div class="reveal" style="text-align:center">
+    <p class="eyebrow" style="margin-bottom:24px">How It Works</p>
+    <h2 class="h2" id="howTitle" style="font-size:clamp(38px,4vw,58px)">Three steps to <em class="gold">eternal gold</em></h2>
+  </div>
+  <div class="how-grid reveal">
+    <div><div class="how-n gold">i.</div><h3>Create an account</h3><p>Your ML-DSA-65 key is made in this browser. You download its encrypted Recovery Kit. The address is yours at once; no transaction is needed to open it.</p><a class="ul" href="#akun">Create account</a></div>
+    <div><div class="how-n gold">ii.</div><h3>Mine</h3><p>Run an AETERNA node with your address as the payout. Every block it finds pays one coin plus 30% of the block's base fees, straight to your post-quantum account.</p><a class="ul" href="#mining">Start mining</a></div>
+    <div><div class="how-n gold">iii.</div><h3>Burn</h3><p>Every transaction pays a base fee. The protocol burns 70% of it forever. The more the chain is used, the more AETERNA disappears.</p><a class="ul" href="#altar">See the burn</a></div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<style>
+.visit{position:relative;background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(120,86,38,.22),transparent 70%),var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.visit-in{max-width:1280px;margin:0 auto;padding:140px var(--pad)}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;margin-top:64px;align-items:start}
+.info{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.info>div{background:var(--ink-2);padding:30px 34px}
+.info .v{margin:0;font-family:var(--serif);font-size:26px;color:var(--ivory)}
+.ticket{border:1px solid transparent;border-image:var(--metal) 1;padding:clamp(28px,3vw,44px);position:relative;background:linear-gradient(180deg,rgba(200,162,94,.08),rgba(200,162,94,0))}
+.ticket h3{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ivory)}
+.ticket .sub{margin:0 0 30px;font-size:14px;color:var(--muted-2)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.type{text-align:left;background:transparent;border:1px solid var(--line);color:var(--ivory-2);padding:18px;transition:all .3s}
+.type[aria-pressed="true"]{border-color:var(--gold-2);background:rgba(200,162,94,.1);box-shadow:inset 0 0 30px rgba(226,197,138,.08)}
+.type b{display:block;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+.type span{font-family:var(--serif);font-size:24px;color:var(--ivory)}
+.type small{display:block;font-size:12.5px;color:var(--muted-2);margin-top:6px;line-height:1.5}
+.qty{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line)}
+.stepper button{width:44px;height:44px;background:none;border:0;color:var(--ivory);font-size:20px}
+.stepper button:hover{background:rgba(200,162,94,.12)}
+.stepper output{width:44px;text-align:center;font-family:var(--serif);font-size:22px;color:var(--ivory)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.total .v{font-family:var(--serif);font-size:40px;white-space:nowrap}
+.ticket .btn{width:100%}
+.receipt{display:none;margin-top:22px;padding:18px;border:1px dashed var(--gold);font-size:13.5px;line-height:1.7;color:var(--muted);word-break:break-all}
+.receipt.show{display:block}
+.fine{margin:18px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted-3)}
+</style>
+<section id="akun" class="visit">
+  <div class="visit-in">
+    <div style="text-align:center" class="reveal">
+      <p class="eyebrow" style="margin-bottom:24px">II &nbsp;—&nbsp; Post-Quantum Account</p>
+      <h2 class="h2" style="font-size:clamp(44px,5vw,72px)">One key, <em class="gold">checked by every node</em></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="info reveal">
+        <div><p class="chain-k" style="color:var(--gold)">Signature</p><p class="v">ML-DSA-65 · NIST FIPS 204</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Checked by</p><p class="v">Every node, for every transaction</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Transaction type</p><p class="v">0x4D only · ECDSA refused</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Replay</p><p class="v">Bound to this chain's id · cannot be replayed elsewhere</p></div>
+      </div>
+      <div class="ticket reveal">
+        <h3>Your account</h3>
+        <p class="sub">Stored encrypted in this browser. No server ever holds your key.</p>
+        <div id="pqBox"><p class="lead-s">Loading…</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mining" class="mine">
+  <div class="mine-in">
+    <div class="mine-top">
+    <div class="reveal mine-head">
+      <p class="eyebrow" style="margin-bottom:24px">III &nbsp;—&nbsp; Mining</p>
+      <h2 class="h2" style="font-size:clamp(44px,5vw,72px)">Gold that is <em class="gold">mined, not printed</em></h2>
+      <p class="lead">AETERNA is proof of work (Ethash, the algorithm Ethereum mined with). Difficulty adjusts every block to keep about one block every 12 seconds. The reward halves every 10.5 million blocks, and it can only be paid to a post-quantum address.</p>
+    </div>
+    <figure class="mine-coin reveal" aria-label="The AETERNA coin">
+      <div class="coin-glow"></div>
+      <video class="coin-vid" autoplay muted loop playsinline preload="metadata" poster="assets/img/coin-still.webp" width="560" height="560"><source src="assets/img/coin-spin.webm" type="video/webm"></video>
+      <img class="coin-still" src="assets/img/coin-still.webp" alt="AETERNA gold coin" width="560" height="560" loading="lazy">
+      <figcaption><span>1 AETERNA</span> per block<i> · halving every 10.5M</i></figcaption>
+    </figure>
+    </div>
+    <div class="mine-grid reveal">
+      <div class="mine-card" id="mineCard">
+        <div class="mine-stats">
+          <div><p class="chain-k">Network</p><div class="chain-v" id="mRate">—</div></div>
+          <div><p class="chain-k">Block reward</p><div class="chain-v" id="mReward">—</div></div>
+          <div><p class="chain-k">Block time</p><div class="chain-v" id="mEta">—</div></div>
+          <div><p class="chain-k">Your blocks</p><div class="chain-v" id="mFound">0</div></div>
+        </div>
+        <p class="chain-k" style="margin:0 0 10px">Run a miner</p>
+        <pre class="cmd" id="mCmd"></pre>
+        <div class="row" style="margin-top:14px"><button class="btn solid" id="mCopy" type="button">Copy command</button><a class="btn" href="/genesis.json" download="genesis.json">Download genesis.json</a></div>
+        <p class="hashline" id="mHalving"></p>
+        <p class="fine" id="mineHint">Loading…</p>
+      </div>
+      <ul class="points mine-rules">
+        <li><span>i.</span>The payout address is set on your node. Only post-quantum addresses can spend what it earns.</li>
+        <li><span>ii.</span>Miners also earn 30% of every base fee in their block. The other 70% is burned.</li>
+        <li><span>iii.</span>No premine is paid to miners: the 21 million schedule comes only from blocks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="altar" class="visit altar">
+  <div class="visit-in">
+    <div style="text-align:center" class="reveal">
+      <p class="eyebrow" style="margin-bottom:24px">IV &nbsp;—&nbsp; The burn</p>
+      <h2 class="h2" style="font-size:clamp(44px,5vw,72px)">Seven parts to the fire, <em class="gold">three to the miner</em></h2>
+    </div>
+    <div class="altar-grid reveal">
+      <div><p class="chain-k">Base fee burned</p><div class="chain-v big" id="aBurned">—</div><small>by the protocol, AETERNA</small></div>
+      <div><p class="chain-k">Sent to 0x…dEaD</p><div class="chain-v big" id="aDead">—</div><small>gallery mints and burns, AETERNA</small></div>
+      <div><p class="chain-k">Fees paid to miners</p><div class="chain-v big" id="aMiners">—</div><small>30% share plus tips, AETERNA</small></div>
+      <div><p class="chain-k">Mined so far</p><div class="chain-v big" id="aIssued">—</div><small>of 21,000,000 AETERNA</small></div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:40px">
+      <a class="btn solid" href="/network/">Full supply statement</a>
+      <p class="fine" style="max-width:600px;margin:18px auto 0">These numbers are counted block by block from the chain itself. Anyone can check them against their own node: see <a class="ul" href="/verify/">Check it yourself</a>.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- COLLECTION -->
+<style>
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;padding-top:110px;margin-bottom:72px}
+.grid-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:96px 64px}
+.art{margin:0}
+.art:nth-child(even){padding-top:clamp(0px,9vw,160px)}
+.art-frame{padding:12px;border:1px solid var(--line);position:relative;background:linear-gradient(180deg,rgba(200,162,94,.06),transparent)}
+.art-frame::after{content:"";position:absolute;inset:-1px;border:1px solid transparent;border-image:var(--metal) 1;opacity:0;transition:opacity .8s;pointer-events:none}
+.art:hover .art-frame::after{opacity:1}
+.art-frame>div{overflow:hidden}
+.art-frame img{width:100%;height:100%;object-fit:cover;filter:sepia(.78) saturate(.72) contrast(1.08) brightness(.78);transition:transform 1.6s var(--ease),filter 1.2s var(--ease)}
+.art:hover .art-frame img{transform:scale(1.035);filter:none}
+.art-badge{pointer-events:none;position:absolute;top:26px;left:26px;background:rgba(7,5,4,.78);backdrop-filter:blur(6px);border:1px solid var(--line-2);padding:8px 12px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2)}
+.art figcaption{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:20px;padding-top:24px}
+.art .no{font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.art .t{display:block;font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--ivory)}
+.art .a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+.art .y{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-2);white-space:nowrap}
+.mint-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.mint-meta{font-size:13px;letter-spacing:.1em;color:var(--muted-2)}
+.mint-meta b{font-weight:400;color:var(--ivory)}
+.bar{height:2px;background:rgba(200,162,94,.16);margin-top:10px;width:180px}
+.bar i{display:block;height:100%;background:var(--metal);width:0;transition:width 1s var(--ease)}
+.art-frame img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,60px);background:rgba(4,3,2,.94);backdrop-filter:blur(10px)}
+.lightbox.open{display:flex;animation:rise .5s var(--ease) both}
+.lightbox figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;gap:18px}
+.lightbox img{max-height:78vh;width:auto;margin:0 auto;border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox figcaption{text-align:center;font-family:var(--serif);font-size:24px;color:var(--ivory)}
+.lightbox figcaption small{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.lightbox button{position:absolute;top:16px;right:16px;width:48px;height:48px;background:none;border:1px solid var(--line-2);color:var(--ivory);font-size:24px}
+.hint-touch{display:none}
+@media (hover:none){.hint-hover{display:none}.hint-touch{display:inline}.art-frame img{filter:sepia(.35) saturate(.9) contrast(1.05) brightness(.9)}}
+@media (max-width:760px){.foot{padding-bottom:110px}}
+.hint{margin:-40px 0 56px;font-size:13px;letter-spacing:.08em;color:var(--muted-3)}
+</style>
+<section id="koleksi" class="wrap" style="padding-bottom:160px">
+  <div class="sec-head">
+    <h2 class="h2" style="font-size:clamp(40px,4vw,60px)">The <em class="gold">Eternal</em> Gallery</h2>
+    <p class="eyebrow">V &nbsp;—&nbsp; Gallery · Limited editions</p>
+  </div>
+  <p class="hint">Each mint is paid in AETERNA by your post-quantum account: 70% is burned, 30% goes to the miner of that block. <span class="hint-hover">Hover a painting to see its true colours. Click to enlarge.</span><span class="hint-touch">Tap a painting to see it larger in true colour.</span></p>
+  <div class="grid-art" id="artGrid"></div>
+</section>
+
+<!-- QUOTE -->
+<style>
+.quote{position:relative;min-height:720px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.7) brightness(.42) contrast(1.15)}
+.quote .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,5,4,.15) 0%,rgba(7,5,4,.9) 100%)}
+.quote blockquote{position:relative;margin:0;max-width:980px;padding:0 32px;text-align:center}
+.quote p{margin:28px 0 0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(34px,4.6vw,68px);line-height:1.14}
+.quote footer{margin-top:36px;font-size:11px;letter-spacing:.46em;text-transform:uppercase;color:var(--gold-2)}
+</style>
+<section class="quote">
+  <img src="assets/img/quote-giganti.webp" alt="Sala dei Giganti, a painted dome of falling giants" loading="lazy">
+  <div class="vignette" aria-hidden="true"></div>
+  <blockquote class="reveal">
+    <span class="halo-div" style="padding:0"><i></i><span><svg class="mark" style="width:14px;height:14px"><use href="#star"/></svg></span><i></i></span>
+    <p class="gold">“Look up. That is where the painters hid heaven.”</p>
+    <footer>AETERNA · after the painted ceilings of Europe</footer>
+  </blockquote>
+</section>
+
+<!-- SKY -->
+<style>
+.sky{max-width:1400px;margin:0 auto;padding:160px var(--pad);display:flex;flex-wrap:wrap;gap:80px;align-items:center}
+.sky .art-frame{flex:1.4 1 560px}
+.sky .art-frame img{filter:sepia(.7) saturate(.8) contrast(1.06) brightness(.82)}
+.sky-text{flex:1 1 360px}
+.sky-text p.lead{margin:0 0 36px;font-size:18px;line-height:1.8;color:var(--muted)}
+.points{border-top:1px solid var(--line);margin:0 0 44px;padding:0;list-style:none}
+.points li{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ivory-2)}
+.points span{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold);width:28px;flex:none}
+</style>
+<section id="langit" class="sky">
+  <div class="art-frame reveal"><div style="aspect-ratio:735/420"><img src="assets/img/sky-dome.webp" alt="A round dome of angels and clouds rising to the light" style="width:100%;height:100%;object-fit:cover"></div></div>
+  <div class="sky-text reveal">
+    <p class="eyebrow" style="margin-bottom:28px">VI &nbsp;—&nbsp; Quadratura</p>
+    <h2 class="h2" style="margin-bottom:28px;font-size:clamp(40px,4vw,58px)">The illusion that opens a ceiling into <em class="gold">sky.</em></h2>
+    <p class="lead">Perspective and painted architecture combine until a flat dome seems to rise without end.</p>
+    <ul class="points">
+      <li><span>i.</span>Seen from below — <em style="font-family:var(--serif);font-size:19px">di sotto in sù</em></li>
+      <li><span>ii.</span>Dramatic light, sharp contrast</li>
+      <li><span>iii.</span>Figures that break through the frame</li>
+    </ul>
+    <a class="btn" href="#koleksi">See the gallery</a>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<style>
+.faq{max-width:960px;margin:0 auto;padding:140px var(--pad) 40px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:var(--serif);font-size:clamp(21px,2vw,26px);color:var(--ivory);transition:color .4s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold-2)}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--gold-2),var(--gold-2)) center/100% 1px no-repeat,linear-gradient(var(--gold-2),var(--gold-2)) center/1px 100% no-repeat;transition:transform .5s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 26px;max-width:720px;font-size:16px;line-height:1.8;color:var(--muted)}
+</style>
+<section class="faq" aria-labelledby="faqTitle">
+  <div class="reveal" style="text-align:center;margin-bottom:56px">
+    <p class="eyebrow" style="margin-bottom:24px">VII &nbsp;—&nbsp; Questions</p>
+    <h2 class="h2" id="faqTitle" style="font-size:clamp(38px,4vw,58px)">Frequently <em class="gold">asked</em></h2>
+  </div>
+  <div class="reveal">
+    <details><summary><span>What is AETERNA?</span></summary><p>A proof-of-work Layer 1 blockchain where the only accepted transaction is type 0x4D, signed with ML-DSA-65. It is built from Minerva's open-source code (MIT licence) with its own chain id, genesis and network.</p></details>
+    <details><summary><span>Do I need MetaMask?</span></summary><p>No. MetaMask signs with ECDSA, which AETERNA refuses. Your key is made in your browser and signs transactions itself. Keep the Recovery Kit it gives you.</p></details>
+    <details><summary><span>What if I lose my Recovery Kit or passphrase?</span></summary><p>Nobody can recover the account or what it holds, including the AETERNA team. Keep the kit in two places and never share the passphrase.</p></details>
+    <details><summary><span>Where do new coins come from?</span></summary><p>Only from mining: one coin per block, halving every 10.5 million blocks, 21 million in all. 70% of every base fee is burned, so supply can shrink when the chain is busy.</p></details>
+    <details><summary><span>Is this the mainnet?</span></summary><p>Not yet. This site runs on the public AETERNA testnet (chain 46638): test coins have no value and the testnet may be reset before mainnet. Mainnet will be chain 46639.</p></details>
+    <details><summary><span>Is this investment advice?</span></summary><p>No. AETERNA is a technical experiment and has not been audited by a third party. Read the code before relying on it.</p></details>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+.foot{max-width:1400px;margin:0 auto;padding:110px var(--pad) 48px}
+.news{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:48px;padding-bottom:80px;border-bottom:1px solid var(--line)}
+.news form{flex:1 1 420px;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.news label{flex:1 1 240px;display:flex;flex-direction:column;gap:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.news input{background:transparent;border:0;border-bottom:1px solid var(--line-2);padding:12px 0;font-family:var(--sans);font-size:17px;font-weight:300;color:var(--ivory);outline:none}
+.news input:focus{border-bottom-color:var(--gold-2)}
+.news input::placeholder{color:var(--muted-3)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;font-size:12px;letter-spacing:.16em;color:var(--muted-3)}
+.foot-bottom a{color:var(--muted-2)}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,2,.75);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-card{width:min(520px,100%);background:var(--ink-2);border:1px solid transparent;border-image:var(--metal) 1;padding:40px;position:relative;animation:rise .6s var(--ease) both}
+.modal-card h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ivory)}
+.modal-card p{margin:0 0 26px;line-height:1.7;color:var(--muted)}
+.modal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;background:none;border:0;color:var(--muted);font-size:24px}
+.acct{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
+.acct>div{background:var(--ink-2);padding:16px 18px}
+.acct .chain-v{font-size:22px;word-break:break-all;white-space:normal}
+.toasts{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;flex-direction:column;gap:10px;max-width:min(420px,calc(100vw - 40px))}
+.toast{background:var(--ink-3);border:1px solid var(--line);border-left:2px solid var(--gold);padding:16px 18px;font-size:14px;line-height:1.55;color:var(--ivory-2);animation:rise .5s var(--ease) both;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.toast.ok{border-left-color:var(--ok)} .toast.err{border-left-color:var(--bad)}
+.toast a{text-decoration:underline}
+.spin{width:14px;height:14px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+</style>
+<footer class="foot">
+  <div class="news">
+    <div style="flex:1 1 360px">
+      <p style="margin:0 0 14px;font-family:var(--serif);font-size:clamp(32px,3vw,44px);font-weight:300;color:var(--ivory)">The chain, <em class="gold">open</em></p>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:var(--muted-2)">System contracts live at fixed addresses from the first block. Check any of them in the explorer.</p>
+      <p class="doclinks"><a class="ul" href="/proof/">Proof</a><a class="ul" href="/bridge/">Bridge</a><a class="ul" href="/explorer/">Explorer</a><a class="ul" href="/network/">Network &amp; Supply</a><a class="ul" href="/verify/">Check it yourself</a><a class="ul" href="/core/">Core v1</a></p>
+    </div>
+    <ul class="contracts" id="contracts"></ul>
+  </div>
+  <div class="foot-bottom">
+    <span style="display:flex;align-items:center;gap:12px;letter-spacing:.5em;color:var(--ivory-2)"><img src="assets/img/t7.png" alt="" style="height:34px;width:auto">AETERNA</span>
+    <span style="display:flex;flex-wrap:wrap;gap:28px"><a class="ul" href="#" target="_blank" rel="noopener" id="xLink" hidden>X</a><a class="ul" id="explorerLink" href="#" target="_blank" rel="noopener">Explorer</a></span>
+    <span>© 2026 AETERNA</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" id="modalClose" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<style>
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(13,10,7,.92);backdrop-filter:blur(12px);border:1px solid var(--line-2);transform:translateY(140%);transition:transform .6s var(--ease)}
+.sticky-cta.show{transform:none}
+.sticky-cta span{font-family:var(--serif);font-size:18px;color:var(--ivory)}
+.sticky-cta .btn{min-height:44px;padding:12px 18px}
+@media (max-width:760px){.sticky-cta{display:flex}}
+</style>
+<div class="sticky-cta" id="stickyCta"><span>Mine <em class="gold">AETERNA</em></span><a class="btn solid" href="#mining">Start</a></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged painting"><button type="button" id="lbClose" aria-label="Close">×</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+
+
+<script src="assets/js/brandmarks.js" defer></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/aeterna-chain.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+{ const d=document.getElementById('dust'); if(d && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let h=''; for(let i=0;i<28;i++){ const s=(1+Math.random()*2.4).toFixed(1);
+    h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.25+Math.random()*.6).toFixed(2)};animation-duration:${(14+Math.random()*18).toFixed(1)}s;animation-delay:-${(Math.random()*30).toFixed(1)}s"></i>`; }
+  d.innerHTML=h; } }
+</script><script>
+{
+  /* preloader */
+  const ld=document.getElementById('loader');
+  const hide=()=>ld&&ld.classList.add('done');
+  addEventListener('load',()=>setTimeout(hide,500)); setTimeout(hide,2800);
+
+  /* parallax patung (desktop) */
+  const art=document.getElementById('heroArt');
+  if(art && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const img=art.querySelector('img'), glow=art.querySelector('.glow'); let raf=0;
+    document.querySelector('.hero').addEventListener('pointermove',e=>{
+      cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{
+        const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+        img.style.transform=`translate(${x*-18}px,${y*-14}px) rotateY(${x*4}deg)`;
+        glow.style.transform=`translate(${x*24}px,${y*18}px)`;
+      });
+    });
+  }
+
+  
+  /* nav aktif + CTA lengket */
+  const links=[...document.querySelectorAll('#navLinks a')];
+  const secIO=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+x.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+  ['akun','mining','altar','koleksi'].forEach(id=>{const el=document.getElementById(id); el&&secIO.observe(el);});
+  const cta=document.getElementById('stickyCta'), hero=document.querySelector('.hero'), tiket=document.getElementById('mining');
+  let pastHero=false, atTiket=false; const upd=()=>cta.classList.toggle('show',pastHero&&!atTiket);
+  new IntersectionObserver(([x])=>{pastHero=!x.isIntersecting;upd();}).observe(hero);
+  new IntersectionObserver(([x])=>{atTiket=x.isIntersecting;upd();},{threshold:.1}).observe(tiket);
+}
+</script>
+</body>
+</html>

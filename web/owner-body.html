@@ -1,0 +1,58 @@
+<p class="eyebrow">Owner only</p>
+<h1>AETERNA <em class="gold">panel</em></h1>
+
+<section id="gate" class="bx">
+  <h2 style="margin-top:0">Connect the owner wallet</h2>
+  <p class="lead" style="margin-top:0">Sign one message with the owner wallet. It is free and sends nothing.</p>
+  <div class="row"><button class="btn solid" id="connect" type="button">Connect wallet</button></div>
+  <div class="row" id="wlist" style="margin-top:12px"></div>
+  <p class="fine msg" id="cm"></p>
+</section>
+
+<div id="app" hidden>
+  <p class="fine">Signed in as <b id="who">—</b> · <a class="ul" href="#" id="logout">Sign out</a></p>
+
+  <section class="bx">
+    <p class="eyebrow" style="margin:0 0 6px">01 · Token</p>
+    <h2 style="margin-top:0">Post the <em class="gold">CA</em> on the site</h2>
+    <p class="lead" style="margin-top:0">Saving puts the CA on aeternachain.org at once: the copy chip in the top bar and the Buy button. Leave it empty to hide it.</p>
+    <form id="tf">
+      <label class="field">Contract address<input id="ca" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+      <label class="field">Ticker<input id="sym" placeholder="AETERNA" autocomplete="off"></label>
+      <div class="row"><button class="btn solid" type="submit">Save and post on the site</button><span class="tag planned" id="liveTag">Not live yet</span></div>
+    </form>
+    <p class="fine msg" id="tm"></p>
+    <div id="postBox" hidden>
+      <label class="field">Launch post for X (paste it yourself)<textarea id="postTx" rows="7"></textarea></label>
+      <p class="fine" id="postCount"></p>
+      <div class="row"><button class="btn" type="button" id="copyPost">Copy post</button><button class="btn" type="button" id="copyCa">Copy CA</button><a class="btn" id="buyLink" target="_blank" rel="noopener">Pons page</a><a class="btn" id="caLink" target="_blank" rel="noopener">Explorer</a></div>
+    </div>
+  </section>
+
+  <section class="bx">
+    <p class="eyebrow" style="margin:0 0 6px">02 · Buyback</p>
+    <h2 style="margin-top:0">Buy back and <em class="gold">burn</em></h2>
+    <p class="lead" style="margin-top:0">Enter dollars. Your connected wallet pays the matching ETH at the live price, and every token bought goes straight to 0x…dEaD in the same transaction (Pons curve before graduation, Uniswap v4 after). The buy is simulated first; you confirm it in your wallet.</p>
+    <form id="bf">
+      <label class="field">Dollars to spend<input id="usd" inputmode="decimal" placeholder="10" autocomplete="off"></label>
+      <div class="row"><button class="btn" type="button" id="bquote">Get quote</button><button class="btn solid" type="submit" id="bgo" disabled>Buy and burn</button></div>
+    </form>
+    <p class="fine" id="bq"></p>
+    <p class="fine msg" id="bm"></p>
+  </section>
+
+  <section class="bx">
+    <p class="eyebrow" style="margin:0 0 6px">03 · Dev burn</p>
+    <h2 style="margin-top:0">Burn the <em class="gold">dev supply</em></h2>
+    <p class="lead" style="margin-top:0">Sends every token your connected wallet holds to 0x…dEaD in one transfer. Final forever. On Pons the deployer only holds tokens if the launch had a dev buy.</p>
+    <p class="fine" id="sq">Press Check to see what this wallet holds.</p>
+    <div class="row"><button class="btn" type="button" id="scheck">Check</button><button class="btn solid" type="button" id="sgo" disabled>Burn all of it</button></div>
+    <p class="fine msg" id="sm"></p>
+  </section>
+
+  <h2>Burn <em class="gold">history</em></h2>
+  <div class="cards"><div class="card"><p>Total burned</p><b id="tBurn">0</b></div><div class="card"><p>Bought back</p><b id="tBuy">0</b></div><div class="card"><p>Dev burned</p><b id="tDev">0</b></div></div>
+  <div class="tbl"><table><thead><tr><th>When</th><th>Type</th><th>Dollars</th><th>Burned</th><th>Tx</th></tr></thead><tbody id="ht"></tbody></table></div>
+  <h2>Log</h2>
+  <div class="tbl"><table><tbody id="lt"></tbody></table></div>
+</div>

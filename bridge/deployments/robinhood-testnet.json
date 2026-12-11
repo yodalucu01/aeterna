@@ -1,0 +1,17 @@
+{
+  "network": "remote-46630",
+  "chainId": 46630,
+  "aeternaChainId": 46638,
+  "deployedAt": "2026-12-11T05:44:49.180Z",
+  "deployer": "0xc5D3131e3a45a26B2C19A11b7E1f97F15C8ADd28",
+  "mrvToken": "0xa1b4bf76e5c5abcbfe15196e05199b2334a93f7e",
+  "contracts": {
+    "rewardDistributor": "0x597049e000b3f2b87def46eb0a5ea7660965a085",
+    "vault": "0xc8ba43785ecb8e42de0b9fad23face8481bfae66",
+    "messageRegistry": "0x1ae17f12f44a812982cab37fb33a1f204e6a1988",
+    "guardianManager": "0x8b3a9086b9cb8c8e2143fde727998d076ddbbfed",
+    "feeCollector": "0x78d4eccea33cd06c8d4536f86cb3d8479cd6338b",
+    "depositAdapter": "0x4315864c1c900993b5c585eed90fa17d6cb5f680"
+  },
+  "depositEvent": "MRVBridgeDeposit"
+}

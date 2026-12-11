@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AETERNA — Pameran Seni Barok di Minerva Chain</title>
+<meta name="claude:search" content="Landing page pameran seni Barok bernama AETERNA bertema hitam dan emas cair dengan patung emas berhalo sebagai visual utama. Pengunjung bisa menghubungkan dompet Minerva Chain, membeli tiket dengan MRV, mint NFT lukisan fresko, dan melihat data blok live. Mirip situs museum mewah atau galeri Web3.">
+<meta name="description" content="Pameran fresko dan lukisan Barok. Tiket dan koleksi digital di Minerva Chain.">
+<link rel="icon" type="image/png" href="assets/img/t0.png">
+<link rel="apple-touch-icon" href="assets/img/t1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sakral, mewah, hening — seperti ruang museum malam hari
+   IDEA   patung emas di ruang gelap, disorot satu cahaya dari atas
+   PICTURE patung emas berhalo sebagai pusat; fresko tampil seperti dilapisi emas
+   COLOUR hitam pekat + emas cair (gradasi metalik) + gading
+   TYPE   Jost tipis berjarak lebar untuk nama, Cormorant miring untuk suara */
+:root{
+  --ink:#070504; --ink-2:#0d0a07; --ink-3:#16110b;
+  --ivory:#f5ecda; --ivory-2:#ece1cb; --muted:#bfae8c; --muted-2:#9d8d6f; --muted-3:#7d6f57;
+  --gold:#c8a25e; --gold-2:#e2c58a; --gold-3:#a8844a; --line:rgba(200,162,94,.22); --line-2:rgba(226,197,138,.45);
+  --ok:#9cc59a; --bad:#d9796b;
+  --metal:linear-gradient(176deg,#fff3d6 0%,#ecd096 22%,#c8a25e 42%,#8a6630 56%,#e2c58a 72%,#f6e3b8 86%,#b38b4a 100%);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --pad:clamp(22px,5vw,56px); --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--ivory-2);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--gold-2);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold-2);outline-offset:4px}
+.gold{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.46em;text-transform:uppercase;color:var(--gold)}
+.h2{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,68px);line-height:1.04;color:var(--ivory)}
+.h2 em{font-style:italic}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--line-2);background:transparent;color:var(--ivory-2);padding:15px 30px;font-size:12px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;transition:all .5s var(--ease);position:relative;overflow:hidden}
+.btn:hover:not(:disabled){border-color:var(--gold-2);color:var(--ink);background:var(--gold-2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.solid{background:var(--metal);background-size:100% 160%;border-color:transparent;color:#1a120a;font-weight:500}
+.btn.solid:hover:not(:disabled){background-position:0 60%;color:#1a120a;box-shadow:0 0 40px rgba(226,197,138,.35)}
+.ul{background:linear-gradient(var(--gold-2),var(--gold-2)) 0 100%/0 1px no-repeat;transition:background-size .5s;padding-bottom:4px}
+.ul:hover{background-size:100% 1px}
+.mark{width:22px;height:22px;stroke:var(--gold-2);fill:none;stroke-width:1}
+.halo-div{display:flex;align-items:center;justify-content:center;gap:22px;padding:0 var(--pad)}
+.halo-div i{flex:1;max-width:280px;height:1px;background:linear-gradient(90deg,transparent,var(--line-2))}
+.halo-div i:last-child{background:linear-gradient(270deg,transparent,var(--line-2))}
+.halo-div span{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;box-shadow:0 0 24px rgba(226,197,138,.18)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+@keyframes pulse{0%,100%{transform:scaleY(.3);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{from{background-position:0 0}to{background-position:0 160%}}
+.rise{animation:rise 1.5s var(--ease) both}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 7.2L21 12l-7.2 1.8L12 21l-1.8-7.2L3 12l7.2-1.8z"/></symbol>
+</svg>
+
+
+<!-- PRELOADER -->
+<style>
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--ink);transition:opacity 1s var(--ease),visibility 1s}
+.loader.done{opacity:0;visibility:hidden}
+.loader div{display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader img{height:96px;width:auto;animation:breathe 2.4s ease-in-out infinite}
+.loader span{font-size:13px;letter-spacing:.6em;padding-left:.6em;color:var(--ivory)}
+.loader i{display:block;width:160px;height:1px;background:var(--line);overflow:hidden;position:relative}
+.loader i::after{content:"";position:absolute;inset:0;background:var(--metal);transform:translateX(-100%);animation:load 1.6s var(--ease) forwards}
+@keyframes load{to{transform:none}}
+</style>
+<div class="loader" id="loader" aria-hidden="true"><div><img src="assets/img/t2.png" alt=""><span>AETERNA</span><i></i></div></div>
+
+<!-- NAV -->
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:22px clamp(22px,4vw,56px);transition:background .5s,padding .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,5,4,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:12px;padding-bottom:12px;border-bottom-color:var(--line)}
+.nav-links{display:flex;gap:clamp(16px,2.4vw,36px);font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.nav-links a{color:var(--ivory-2);transition:color .4s}
+.nav-links a.active{color:var(--gold-2);background-size:100% 1px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ivory)}
+.brand img{height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(226,197,138,.3)) drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.brand span{font-weight:400;letter-spacing:.5em;font-size:14px}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.wallet-btn{min-height:44px;padding:11px 20px}
+.wallet-btn .dot{width:7px;height:7px;border-radius:50%;background:var(--muted-3)}
+.wallet-btn.on .dot{background:var(--ok)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-2);width:44px;height:44px;color:var(--ivory);align-items:center;justify-content:center}
+@media (max-width:880px){
+  .nav{grid-template-columns:1fr auto}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,5,4,.97);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:20px var(--pad);border-top:1px solid var(--line)}
+  .menu-btn{display:inline-flex}
+  .brand{order:-1}
+  .brand img{height:38px}
+  .wallet-btn .label{display:none}
+}
+</style>
+<nav class="nav" id="nav" aria-label="Navigasi utama">
+  <div class="nav-links" id="navLinks">
+    <a class="ul" href="#koleksi">Koleksi</a>
+    <a class="ul" href="#langit">Langit-langit</a>
+    <a class="ul" href="#tiket">Tiket</a>
+  </div>
+  <a class="brand" href="#top" aria-label="AETERNA, ke atas"><img src="assets/img/t3.png" alt="" width="46" height="46"><span>AETERNA</span></a>
+  <div class="nav-right">
+    <button class="btn wallet-btn" id="walletBtn" type="button" aria-label="Hubungkan Minerva Wallet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 10h18M16 14.5h2"/></svg><i class="dot" aria-hidden="true"></i><span class="label" id="walletLabel">Hubungkan Dompet</span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;overflow:hidden;padding:110px clamp(22px,5vw,88px) 70px;background:radial-gradient(ellipse 60% 70% at 72% 45%,rgba(120,86,38,.28),transparent 70%),var(--ink)}
+.hero-text{position:relative;z-index:2;max-width:640px}
+.hero-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.hero-eyebrow i{width:48px;height:1px;background:var(--gold-2)}
+.hero h1{margin:0;font-weight:200;font-size:clamp(52px,7vw,116px);line-height:.92;letter-spacing:.12em;animation:rise 1.5s var(--ease) .4s both,sheen 9s linear infinite alternate}
+.hero-sub{margin:26px 0 0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(24px,2.5vw,36px);color:var(--ivory)}
+.hero-desc{margin:20px 0 0;max-width:460px;font-size:17px;line-height:1.75;color:var(--muted)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2)}
+.hero-meta b{display:block;margin-top:8px;font-family:var(--serif);font-size:20px;letter-spacing:.02em;text-transform:none;font-weight:400;color:var(--ivory)}
+.hero-art{position:relative;align-self:stretch;display:grid;place-items:center;min-height:520px}
+.hero-art .glow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,197,138,.22),rgba(226,197,138,0) 62%);animation:breathe 7s ease-in-out infinite}
+.hero-art img{position:relative;will-change:transform;transition:transform .9s var(--ease);width:min(100%,760px);aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);mask-image:radial-gradient(circle at 50% 46%,#000 52%,transparent 71%);animation:rise 1.8s var(--ease) .2s both}
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#f6e3b8;box-shadow:0 0 8px #e2c58a;opacity:.7;animation:float linear infinite}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted-2)}
+.scroll-cue i{width:1px;height:46px;background:var(--gold-2);transform-origin:top;animation:pulse 2.4s ease-in-out infinite}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:96px;text-align:center}
+  .hero-art{order:-1;min-height:0;margin:0 auto -6px;width:min(88vw,440px)}
+  .hero-eyebrow i{display:none}
+  .hero h1{font-size:clamp(48px,14vw,90px);letter-spacing:.1em;padding-left:.1em}
+  .hero-text{margin:0 auto}
+  .hero-eyebrow,.hero-cta,.hero-meta{justify-content:center}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .scroll-cue{display:none}
+}
+</style>
+<header class="hero" id="top">
+  <div class="dust" aria-hidden="true" id="dust"></div>
+  <div class="hero-text">
+    <div class="hero-eyebrow rise" style="animation-delay:.2s"><i></i><p class="eyebrow">Pameran Fresko &amp; Lukisan Barok</p></div>
+    <h1 class="gold">AETERNA</h1>
+    <p class="hero-sub rise" style="animation-delay:.7s">Catatan dari langit-langit Eropa</p>
+    <p class="hero-desc rise" style="animation-delay:.85s">Empat mahakarya Barok, dari Roma hingga Versailles, dipamerkan dalam cahaya emas dan dicatat abadi sebagai koleksi digital.</p>
+    <div class="hero-cta rise" style="animation-delay:1s">
+      <a class="btn solid" href="#tiket">Pesan Tiket · MRV</a>
+      <a class="btn" href="#koleksi">Koleksi Digital</a>
+    </div>
+    <div class="hero-meta rise" style="animation-delay:1.15s">
+      <span>Tanggal<b>[TANGGAL PAMERAN]</b></span>
+      <span>Lokasi<b>[KOTA]</b></span>
+      <span>Edisi<b>Vol. I</b></span>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true" id="heroArt">
+    <div class="glow"></div>
+    <img src="assets/img/t4.jpg" alt="" fetchpriority="high">
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Gulir<i></i></div>
+</header>
+
+<!-- ARTISTS -->
+<style>
+.hero h1{background-size:100% 220%}
+.artists{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;overflow:hidden;font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.8vw,25px);color:var(--muted);background:linear-gradient(180deg,var(--ink-2),var(--ink));-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.artists .track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.artists:hover .track{animation-play-state:paused}
+.artists .set{display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.artists svg{width:12px;height:12px;fill:var(--gold);flex:none}
+</style>
+<div class="artists" aria-label="Seniman dalam pameran"><div class="track"><div class="set"><span>Peter Paul Rubens</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Raphael</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Giulio Romano</span><svg aria-hidden="true"><use href="#spark"/></svg><span>James Thornhill</span><svg aria-hidden="true"><use href="#spark"/></svg><span>François Lemoyne</span><svg aria-hidden="true"><use href="#spark"/></svg></div><div class="set" aria-hidden="true"><span>Peter Paul Rubens</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Raphael</span><svg aria-hidden="true"><use href="#spark"/></svg><span>Giulio Romano</span><svg aria-hidden="true"><use href="#spark"/></svg><span>James Thornhill</span><svg aria-hidden="true"><use href="#spark"/></svg><span>François Lemoyne</span><svg aria-hidden="true"><use href="#spark"/></svg></div></div></div>
+
+<!-- CHAIN LIVE -->
+<style>
+.chain{max-width:1400px;margin:0 auto;padding:56px var(--pad) 0}
+.chain-box{border:1px solid var(--line);display:grid;grid-template-columns:minmax(220px,1.2fr) repeat(4,minmax(0,1fr));background:linear-gradient(180deg,rgba(22,17,11,.8),rgba(7,5,4,.4))}
+.chain-box>div{padding:26px 28px;border-left:1px solid var(--line)}
+.chain-box>div:first-child{border-left:0}
+.chain-k{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2);margin:0 0 10px}
+.chain-v{font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--ivory);font-variant-numeric:tabular-nums}
+.chain-v small{display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;color:var(--muted-2);margin-left:6px}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--muted-3)}
+.live.ok i{background:var(--ok);animation:blink 2s infinite}
+.live.err i{background:var(--bad)}
+@media (max-width:1000px){.chain-box{grid-template-columns:repeat(2,minmax(0,1fr))}.chain-box>div{border-left:0;border-top:1px solid var(--line)}.chain-box>div:first-child{grid-column:1/-1;border-top:0}.chain-box>div:nth-child(odd):not(:first-child){border-left:1px solid var(--line)}}
+</style>
+<section class="chain" aria-label="Data Minerva Chain langsung">
+  <div class="chain-box">
+    <div>
+      <p class="chain-k">Minerva Chain</p>
+      <div class="live" id="liveState"><i aria-hidden="true"></i><span id="liveText">Menghubungkan…</span></div>
+      <p class="chain-k" style="margin:14px 0 0;letter-spacing:.14em;text-transform:none" id="netName">—</p>
+    </div>
+    <div><p class="chain-k">Blok terbaru</p><div class="chain-v" id="cBlock">—</div></div>
+    <div><p class="chain-k">Blok terakhir</p><div class="chain-v" id="cAge">—</div></div>
+    <div><p class="chain-k">Gas price</p><div class="chain-v" id="cGas">—</div></div>
+    <div><p class="chain-k">Tanda tangan</p><div class="chain-v" style="font-size:22px">ML-DSA-65<small>post-quantum</small></div></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<style>
+.intro{max-width:1280px;margin:0 auto;padding:150px var(--pad) 130px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:72px;align-items:end}
+.intro .h2{font-size:clamp(44px,5vw,76px);line-height:1.02;margin-top:30px}
+.intro-text{font-size:18px;line-height:1.8;color:var(--muted);max-width:480px}
+.intro-text p{margin:0 0 22px}
+.drop{float:left;font-family:var(--serif);font-size:80px;line-height:.8;padding:8px 12px 0 0}
+</style>
+<section class="intro">
+  <div class="reveal">
+    <p class="eyebrow">I &nbsp;—&nbsp; Prolog</p>
+    <h2 class="h2">Ketika langit dilukis, dan dewa-dewi turun ke <em class="gold">ruang manusia.</em></h2>
+  </div>
+  <div class="intro-text reveal">
+    <p><span class="drop gold">A</span>bad ke-16 hingga ke-18 melahirkan seni yang ingin membuat orang menengadah: awan yang tampak bergerak, cahaya yang seolah turun dari atap, dan arsitektur lukis yang mengubah langit-langit menjadi surga.</p>
+    <p>Di AETERNA, tiket dan koleksi digital tercatat di Minerva Chain. Setiap karya bisa dimiliki sebagai edisi NFT terbatas.</p>
+    <p style="color:var(--muted-3)">[DESKRIPSI SINGKAT PAMERAN ATAU BRAND ANDA]</p>
+  </div>
+</section>
+
+<div class="halo-div" aria-hidden="true"><i></i><span><svg class="mark" style="width:14px;height:14px"><use href="#star"/></svg></span><i></i></div>
+
+<!-- COLLECTION -->
+<style>
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;padding-top:110px;margin-bottom:72px}
+.grid-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:96px 64px}
+.art{margin:0}
+.art:nth-child(even){padding-top:clamp(0px,9vw,160px)}
+.art-frame{padding:12px;border:1px solid var(--line);position:relative;background:linear-gradient(180deg,rgba(200,162,94,.06),transparent)}
+.art-frame::after{content:"";position:absolute;inset:-1px;border:1px solid transparent;border-image:var(--metal) 1;opacity:0;transition:opacity .8s;pointer-events:none}
+.art:hover .art-frame::after{opacity:1}
+.art-frame>div{overflow:hidden}
+.art-frame img{width:100%;height:100%;object-fit:cover;filter:sepia(.78) saturate(.72) contrast(1.08) brightness(.78);transition:transform 1.6s var(--ease),filter 1.2s var(--ease)}
+.art:hover .art-frame img{transform:scale(1.035);filter:none}
+.art-badge{pointer-events:none;position:absolute;top:26px;left:26px;background:rgba(7,5,4,.78);backdrop-filter:blur(6px);border:1px solid var(--line-2);padding:8px 12px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2)}
+.art figcaption{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:20px;padding-top:24px}
+.art .no{font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.art .t{display:block;font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--ivory)}
+.art .a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+.art .y{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-2);white-space:nowrap}
+.mint-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.mint-meta{font-size:13px;letter-spacing:.1em;color:var(--muted-2)}
+.mint-meta b{font-weight:400;color:var(--ivory)}
+.bar{height:2px;background:rgba(200,162,94,.16);margin-top:10px;width:180px}
+.bar i{display:block;height:100%;background:var(--metal);width:0;transition:width 1s var(--ease)}
+.art-frame img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,60px);background:rgba(4,3,2,.94);backdrop-filter:blur(10px)}
+.lightbox.open{display:flex;animation:rise .5s var(--ease) both}
+.lightbox figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;gap:18px}
+.lightbox img{max-height:78vh;width:auto;margin:0 auto;border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox figcaption{text-align:center;font-family:var(--serif);font-size:24px;color:var(--ivory)}
+.lightbox figcaption small{display:block;margin-top:6px;font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.lightbox button{position:absolute;top:16px;right:16px;width:48px;height:48px;background:none;border:1px solid var(--line-2);color:var(--ivory);font-size:24px}
+.hint-touch{display:none}
+@media (hover:none){.hint-hover{display:none}.hint-touch{display:inline}.art-frame img{filter:sepia(.35) saturate(.9) contrast(1.05) brightness(.9)}}
+@media (max-width:760px){.foot{padding-bottom:110px}}
+.hint{margin:-40px 0 56px;font-size:13px;letter-spacing:.08em;color:var(--muted-3)}
+</style>
+<section id="koleksi" class="wrap" style="padding-bottom:160px">
+  <div class="sec-head">
+    <h2 class="h2" style="font-size:clamp(40px,4vw,60px)">Sorotan <em class="gold">Koleksi</em></h2>
+    <p class="eyebrow">II &nbsp;—&nbsp; Edisi NFT Terbatas</p>
+  </div>
+  <p class="hint"><span class="hint-hover">Arahkan kursor ke lukisan untuk melihat warna aslinya. Klik untuk memperbesar.</span><span class="hint-touch">Ketuk lukisan untuk melihatnya lebih besar dalam warna asli.</span></p>
+  <div class="grid-art" id="artGrid"></div>
+</section>
+
+<!-- QUOTE -->
+<style>
+.quote{position:relative;min-height:720px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.7) brightness(.42) contrast(1.15)}
+.quote .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(7,5,4,.15) 0%,rgba(7,5,4,.9) 100%)}
+.quote blockquote{position:relative;margin:0;max-width:980px;padding:0 32px;text-align:center}
+.quote p{margin:28px 0 0;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(34px,4.6vw,68px);line-height:1.14}
+.quote footer{margin-top:36px;font-size:11px;letter-spacing:.46em;text-transform:uppercase;color:var(--gold-2)}
+</style>
+<section class="quote">
+  <img src="assets/img/t5.jpg" alt="Sala dei Giganti, kubah lukis dengan para raksasa yang runtuh" loading="lazy">
+  <div class="vignette" aria-hidden="true"></div>
+  <blockquote class="reveal">
+    <span class="halo-div" style="padding:0"><i></i><span><svg class="mark" style="width:14px;height:14px"><use href="#star"/></svg></span><i></i></span>
+    <p class="gold">“Lihatlah ke atas. Di sanalah para pelukis menyembunyikan surga.”</p>
+    <footer>Giulio Romano · Sala dei Giganti, Mantua</footer>
+  </blockquote>
+</section>
+
+<!-- SKY -->
+<style>
+.sky{max-width:1400px;margin:0 auto;padding:160px var(--pad);display:flex;flex-wrap:wrap;gap:80px;align-items:center}
+.sky .art-frame{flex:1.4 1 560px}
+.sky .art-frame img{filter:sepia(.7) saturate(.8) contrast(1.06) brightness(.82)}
+.sky-text{flex:1 1 360px}
+.sky-text p.lead{margin:0 0 36px;font-size:18px;line-height:1.8;color:var(--muted)}
+.points{border-top:1px solid var(--line);margin:0 0 44px;padding:0;list-style:none}
+.points li{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ivory-2)}
+.points span{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold);width:28px;flex:none}
+</style>
+<section id="langit" class="sky">
+  <div class="art-frame reveal"><div style="aspect-ratio:735/420"><img src="assets/img/t6.jpg" alt="Kubah bundar berisi malaikat dan awan menuju cahaya" style="width:100%;height:100%;object-fit:cover"></div></div>
+  <div class="sky-text reveal">
+    <p class="eyebrow" style="margin-bottom:28px">III &nbsp;—&nbsp; Quadratura</p>
+    <h2 class="h2" style="margin-bottom:28px;font-size:clamp(40px,4vw,58px)">Ilusi yang membuka atap menjadi <em class="gold">langit.</em></h2>
+    <p class="lead">Perspektif dan arsitektur lukis dipadukan sehingga kubah yang datar terasa menjulang tanpa batas.</p>
+    <ul class="points">
+      <li><span>i.</span>Perspektif dari bawah — <em style="font-family:var(--serif);font-size:19px">di sotto in sù</em></li>
+      <li><span>ii.</span>Cahaya dramatis dan kontras tajam</li>
+      <li><span>iii.</span>Figur yang bergerak menembus bingkai</li>
+    </ul>
+    <a class="btn" href="#tiket">Pesan Kunjungan</a>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<style>
+.how{max-width:1280px;margin:0 auto;padding:40px var(--pad) 150px}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:60px}
+.how-grid>div{background:var(--ink);padding:40px 36px;position:relative;transition:background .6s}
+.how-grid>div:hover{background:var(--ink-3)}
+.how-n{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1;margin-bottom:26px}
+.how-grid h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ivory)}
+.how-grid p{margin:0;font-size:15.5px;line-height:1.75;color:var(--muted)}
+.how-grid a{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+</style>
+<section class="how" aria-labelledby="howTitle">
+  <div class="reveal" style="text-align:center">
+    <p class="eyebrow" style="margin-bottom:24px">Cara Kerja</p>
+    <h2 class="h2" id="howTitle" style="font-size:clamp(38px,4vw,58px)">Tiga langkah menuju <em class="gold">koleksi abadi</em></h2>
+  </div>
+  <div class="how-grid reveal">
+    <div><div class="how-n gold">i.</div><h3>Pasang dompet</h3><p>Minerva Chain memakai tanda tangan post-quantum, jadi Anda butuh Minerva Wallet. Pasang ekstensinya lalu buat akun.</p><a class="ul" href="https://testnet.minervachain.org/downloads/0.5.2/" target="_blank" rel="noopener">Unduh Minerva Wallet</a></div>
+    <div><div class="how-n gold">ii.</div><h3>Hubungkan &amp; pilih</h3><p>Klik Hubungkan Dompet di pojok kanan atas. Pilih tiket kunjungan, atau mint salah satu dari empat lukisan sebagai NFT.</p></div>
+    <div><div class="how-n gold">iii.</div><h3>Simpan bukti</h3><p>Setelah transaksi terkonfirmasi, hash transaksi adalah bukti tiket Anda, dan NFT langsung masuk ke dompet.</p></div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<style>
+.visit{position:relative;background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(120,86,38,.22),transparent 70%),var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.visit-in{max-width:1280px;margin:0 auto;padding:140px var(--pad)}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;margin-top:64px;align-items:start}
+.info{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.info>div{background:var(--ink-2);padding:30px 34px}
+.info .v{margin:0;font-family:var(--serif);font-size:26px;color:var(--ivory)}
+.ticket{border:1px solid transparent;border-image:var(--metal) 1;padding:clamp(28px,3vw,44px);position:relative;background:linear-gradient(180deg,rgba(200,162,94,.08),rgba(200,162,94,0))}
+.ticket h3{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ivory)}
+.ticket .sub{margin:0 0 30px;font-size:14px;color:var(--muted-2)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.type{text-align:left;background:transparent;border:1px solid var(--line);color:var(--ivory-2);padding:18px;transition:all .3s}
+.type[aria-pressed="true"]{border-color:var(--gold-2);background:rgba(200,162,94,.1);box-shadow:inset 0 0 30px rgba(226,197,138,.08)}
+.type b{display:block;font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-bottom:8px}
+.type span{font-family:var(--serif);font-size:24px;color:var(--ivory)}
+.type small{display:block;font-size:12.5px;color:var(--muted-2);margin-top:6px;line-height:1.5}
+.qty{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line)}
+.stepper button{width:44px;height:44px;background:none;border:0;color:var(--ivory);font-size:20px}
+.stepper button:hover{background:rgba(200,162,94,.12)}
+.stepper output{width:44px;text-align:center;font-family:var(--serif);font-size:22px;color:var(--ivory)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.total .v{font-family:var(--serif);font-size:40px;white-space:nowrap}
+.ticket .btn{width:100%}
+.receipt{display:none;margin-top:22px;padding:18px;border:1px dashed var(--gold);font-size:13.5px;line-height:1.7;color:var(--muted);word-break:break-all}
+.receipt.show{display:block}
+.fine{margin:18px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted-3)}
+</style>
+<section id="tiket" class="visit">
+  <div class="visit-in">
+    <div style="text-align:center" class="reveal">
+      <p class="eyebrow" style="margin-bottom:24px">IV &nbsp;—&nbsp; Kunjungi</p>
+      <h2 class="h2" style="font-size:clamp(44px,5vw,72px)">Rencanakan <em class="gold">kunjungan</em> Anda</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="info reveal">
+        <div><p class="chain-k" style="color:var(--gold)">Lokasi</p><p class="v">[ALAMAT]</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Jam buka</p><p class="v">[JAM BUKA]</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Tanggal</p><p class="v">[TANGGAL PAMERAN]</p></div>
+        <div><p class="chain-k" style="color:var(--gold)">Pembayaran</p><p class="v">MRV · Minerva Wallet</p></div>
+      </div>
+      <form class="ticket reveal" id="ticketForm" onsubmit="return false">
+        <h3>Tiket Masuk</h3>
+        <p class="sub">Dibayar langsung dengan MRV. Hash transaksi adalah bukti tiket Anda.</p>
+        <div class="types" role="group" aria-label="Jenis tiket" id="types"></div>
+        <div class="qty">
+          <span class="chain-k" style="margin:0">Jumlah</span>
+          <div class="stepper">
+            <button type="button" id="qMinus" aria-label="Kurangi jumlah">−</button>
+            <output id="qVal" aria-live="polite">1</output>
+            <button type="button" id="qPlus" aria-label="Tambah jumlah">+</button>
+          </div>
+        </div>
+        <div class="total"><span class="chain-k" style="margin:0">Total</span><span class="v gold" id="total">—</span></div>
+        <button class="btn solid" type="button" id="payBtn">Bayar dengan MRV</button>
+        <div class="receipt" id="receipt" aria-live="polite"></div>
+        <p class="fine">Pastikan Minerva Wallet terhubung ke jaringan yang benar. Transaksi di blockchain tidak bisa dibatalkan.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<style>
+.faq{max-width:960px;margin:0 auto;padding:140px var(--pad) 40px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:var(--serif);font-size:clamp(21px,2vw,26px);color:var(--ivory);transition:color .4s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold-2)}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--gold-2),var(--gold-2)) center/100% 1px no-repeat,linear-gradient(var(--gold-2),var(--gold-2)) center/1px 100% no-repeat;transition:transform .5s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 26px;max-width:720px;font-size:16px;line-height:1.8;color:var(--muted)}
+</style>
+<section class="faq" aria-labelledby="faqTitle">
+  <div class="reveal" style="text-align:center;margin-bottom:56px">
+    <p class="eyebrow" style="margin-bottom:24px">V &nbsp;—&nbsp; Pertanyaan</p>
+    <h2 class="h2" id="faqTitle" style="font-size:clamp(38px,4vw,58px)">Yang sering <em class="gold">ditanyakan</em></h2>
+  </div>
+  <div class="reveal">
+    <details><summary>Apa itu MRV?</summary><p>MRV adalah token asli Minerva Chain, blockchain yang setiap akunnya ditandatangani dengan ML-DSA-65, skema tanda tangan yang tahan terhadap komputer kuantum. Tiket dan NFT AETERNA dibayar dengan MRV.</p></details>
+    <details><summary>Kenapa tidak bisa pakai dompet kripto biasa?</summary><p>Dompet EVM biasa memakai tanda tangan ECDSA yang tidak diterima Minerva Chain. Transaksi harus ditandatangani dengan kunci post-quantum, dan itulah fungsi Minerva Wallet.</p></details>
+    <details><summary>Berapa banyak edisi NFT untuk setiap lukisan?</summary><p>Setiap karya dicetak terbatas, dengan jumlah tercetak yang terlihat langsung di bawah tiap lukisan pada bagian Koleksi. Setelah kuotanya habis, karya tersebut tidak bisa di-mint lagi.</p></details>
+    <details><summary>Bagaimana saya menunjukkan tiket di lokasi?</summary><p>Simpan hash transaksi yang muncul setelah pembayaran terkonfirmasi, lalu tunjukkan di pintu masuk. Petugas dapat memeriksanya di explorer Minerva Chain.</p></details>
+    <details><summary>Apakah tiket bisa dibatalkan?</summary><p>Transaksi di blockchain tidak bisa dibatalkan secara otomatis. [KEBIJAKAN PENGEMBALIAN DANA ANDA]</p></details>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+.foot{max-width:1400px;margin:0 auto;padding:110px var(--pad) 48px}
+.news{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:48px;padding-bottom:80px;border-bottom:1px solid var(--line)}
+.news form{flex:1 1 420px;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.news label{flex:1 1 240px;display:flex;flex-direction:column;gap:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.news input{background:transparent;border:0;border-bottom:1px solid var(--line-2);padding:12px 0;font-family:var(--sans);font-size:17px;font-weight:300;color:var(--ivory);outline:none}
+.news input:focus{border-bottom-color:var(--gold-2)}
+.news input::placeholder{color:var(--muted-3)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;font-size:12px;letter-spacing:.16em;color:var(--muted-3)}
+.foot-bottom a{color:var(--muted-2)}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,3,2,.75);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-card{width:min(520px,100%);background:var(--ink-2);border:1px solid transparent;border-image:var(--metal) 1;padding:40px;position:relative;animation:rise .6s var(--ease) both}
+.modal-card h3{margin:0 0 12px;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ivory)}
+.modal-card p{margin:0 0 26px;line-height:1.7;color:var(--muted)}
+.modal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;background:none;border:0;color:var(--muted);font-size:24px}
+.acct{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:26px}
+.acct>div{background:var(--ink-2);padding:16px 18px}
+.acct .chain-v{font-size:22px;word-break:break-all;white-space:normal}
+.toasts{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;flex-direction:column;gap:10px;max-width:min(420px,calc(100vw - 40px))}
+.toast{background:var(--ink-3);border:1px solid var(--line);border-left:2px solid var(--gold);padding:16px 18px;font-size:14px;line-height:1.55;color:var(--ivory-2);animation:rise .5s var(--ease) both;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.toast.ok{border-left-color:var(--ok)} .toast.err{border-left-color:var(--bad)}
+.toast a{text-decoration:underline}
+.spin{width:14px;height:14px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+</style>
+<footer class="foot">
+  <div class="news">
+    <div style="flex:1 1 360px">
+      <p style="margin:0 0 14px;font-family:var(--serif);font-size:clamp(32px,3vw,44px);font-weight:300;color:var(--ivory)">Kabar dari <em class="gold">galeri</em></p>
+      <p style="margin:0;font-size:16px;line-height:1.7;color:var(--muted-2)">Undangan pembukaan, tur kurator, dan edisi koleksi baru.</p>
+    </div>
+    <form id="newsForm">
+      <label>Email<input type="email" required placeholder="nama@email.com" autocomplete="email"></label>
+      <button class="btn" type="submit">Berlangganan</button>
+    </form>
+  </div>
+  <div class="foot-bottom">
+    <span style="display:flex;align-items:center;gap:12px;letter-spacing:.5em;color:var(--ivory-2)"><img src="assets/img/t7.png" alt="" style="height:34px;width:auto">AETERNA</span>
+    <span style="display:flex;flex-wrap:wrap;gap:28px"><a class="ul" href="https://minervachain.org/" target="_blank" rel="noopener">Minerva Chain</a><a class="ul" id="explorerLink" href="#" target="_blank" rel="noopener">Explorer</a><a class="ul" href="#">[INSTAGRAM]</a></span>
+    <span>© [TAHUN] [NAMA ANDA]</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" id="modalClose" aria-label="Tutup">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<style>
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:rgba(13,10,7,.92);backdrop-filter:blur(12px);border:1px solid var(--line-2);transform:translateY(140%);transition:transform .6s var(--ease)}
+.sticky-cta.show{transform:none}
+.sticky-cta span{font-family:var(--serif);font-size:18px;color:var(--ivory)}
+.sticky-cta .btn{min-height:44px;padding:12px 18px}
+@media (max-width:760px){.sticky-cta{display:flex}}
+</style>
+<div class="sticky-cta" id="stickyCta"><span>Tiket <em class="gold">AETERNA</em></span><a class="btn solid" href="#tiket">Pesan · MRV</a></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Lukisan diperbesar"><button type="button" id="lbClose" aria-label="Tutup">×</button><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+
+
+<script>
+/* =====================================================================
+   KONFIGURASI — cuma bagian ini yang perlu lu ubah
+   ===================================================================== */
+const CONFIG = {
+  network: 'mainnet',                 // 'mainnet' atau 'testnet' (tes dulu di testnet!)
+  treasury: '',                       // alamat Minerva lu untuk terima bayaran tiket, contoh '0xabc…'
+  nftContract: '',                    // alamat kontrak AeternaCollection setelah deploy
+  nftPriceFallback: '5',              // harga mint (MRV) dipakai kalau kontrak belum diisi
+  maxPerArtwork: 100,                 // samakan dengan MAX_PER_ARTWORK di kontrak
+  tickets: [
+    { id: 'reg',  name: 'Reguler', price: '2',  note: 'Akses semua ruang pameran' },
+    { id: 'prem', name: 'Kurator', price: '6',  note: 'Plus tur bersama kurator' }
+  ],
+  walletDownload: 'https://testnet.minervachain.org/downloads/0.5.2/'
+};
+
+const NETWORKS = {
+  mainnet: { chainId: 77139, name: 'Minerva Mainnet', rpc: 'https://mainnet.minervachain.org/rpc', explorer: 'https://mainnet.minervachain.org/explorer' },
+  testnet: { chainId: 77138, name: 'Minerva Testnet', rpc: 'https://testnet.minervachain.org/rpc', explorer: '' }
+};
+const NET = NETWORKS[CONFIG.network];
+const CHAIN_HEX = '0x' + NET.chainId.toString(16);
+
+const ARTWORKS = [
+  { id: 1, title: 'The Triumph of the Church', artist: 'Peter Paul Rubens', year: '1628', img: 'assets/img/t8.jpg', ratio: '736/606', alt: 'Rubens, The Triumph of the Church' },
+  { id: 2, title: 'School of Athens', artist: 'Raphael · Stanza della Segnatura', year: '1509–11', img: 'assets/img/t9.jpg', ratio: '736/490', alt: 'Raphael, School of Athens' },
+  { id: 3, title: 'Iam Nova Progenies Coelo', artist: 'James Thornhill · Greenwich', year: 'c. 1720', img: 'assets/img/t10.jpg', ratio: '2108/1560', alt: 'Dinding lukis bergaya arsitektur dengan tulisan Iam Nova Progenies Coelo' },
+  { id: 4, title: 'Apotheosis of Hercules', artist: 'François Lemoyne · Versailles', year: '1733–36', img: 'assets/img/t11.jpg', ratio: '736/487', alt: 'Langit-langit biru dengan para dewa di atas awan' }
+];
+
+/* Selector fungsi kontrak (keccak256) */
+const SEL = { mint: '0xa0712d68', mintPrice: '0x6817c76c', minted: '0x7dc0bf3f' };
+
+/* ===================== util ===================== */
+const $ = (s) => document.querySelector(s);
+const state = { provider: null, providerName: '', account: null, ticket: CONFIG.tickets[0].id, qty: 1, mintPrice: null };
+const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a || '');
+const short = (a) => a.slice(0, 6) + '…' + a.slice(-4);
+const WEI = 10n ** 18n;
+
+function toWei(mrv) {
+  const [i, f = ''] = String(mrv).split('.');
+  return BigInt(i || '0') * WEI + BigInt((f + '0'.repeat(18)).slice(0, 18));
+}
+function fromWei(wei, dp = 4) {
+  const w = BigInt(wei), i = w / WEI, f = (w % WEI).toString().padStart(18, '0').slice(0, dp).replace(/0+$/, '');
+  return i.toLocaleString('id-ID') + (f ? ',' + f : '');
+}
+const hex = (n) => '0x' + BigInt(n).toString(16);
+const pad32 = (n) => BigInt(n).toString(16).padStart(64, '0');
+const txLink = (h) => NET.explorer ? `${NET.explorer}/tx/${h}` : null;
+
+function toast(msg, type = '', ms = 6000) {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type; t.innerHTML = msg;
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+function modal(html) { $('#modalBody').innerHTML = html; $('#modal').classList.add('open'); }
+function closeModal() { $('#modal').classList.remove('open'); }
+$('#modalClose').onclick = closeModal;
+$('#modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* ===================== RPC publik (read-only) ===================== */
+let rpcId = 0;
+async function rpc(method, params = []) {
+  const r = await fetch(NET.rpc, { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method, params }) });
+  const j = await r.json();
+  if (j.error) throw new Error(j.error.message);
+  return j.result;
+}
+const call = (to, data) => rpc('eth_call', [{ to, data }, 'latest']);
+
+/* ===================== Data chain live ===================== */
+let lastBlockTs = null;
+async function refreshChain() {
+  try {
+    const [bn, gas] = await Promise.all([rpc('eth_blockNumber'), rpc('eth_gasPrice').catch(() => null)]);
+    const block = await rpc('eth_getBlockByNumber', [bn, false]);
+    $('#cBlock').textContent = '#' + BigInt(bn).toLocaleString('id-ID');
+    lastBlockTs = Number(BigInt(block.timestamp));
+    if (gas) $('#cGas').innerHTML = (Number(BigInt(gas)) / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + '<small>gwei</small>';
+    $('#liveState').className = 'live ok'; $('#liveText').textContent = 'Live';
+  } catch (e) {
+    $('#liveState').className = 'live err'; $('#liveText').textContent = 'RPC tidak terjangkau';
+  }
+}
+function tickAge() {
+  if (!lastBlockTs) return;
+  const s = Math.max(0, Math.round(Date.now() / 1000 - lastBlockTs));
+  $('#cAge').innerHTML = (s < 120 ? s + '<small>detik lalu</small>' : Math.round(s / 60) + '<small>menit lalu</small>');
+}
+$('#netName').textContent = `${NET.name} · Chain ${NET.chainId}`;
+$('#explorerLink').href = NET.explorer || 'https://minervachain.org/';
+refreshChain(); setInterval(refreshChain, 10000); setInterval(tickAge, 1000);
+
+/* ===================== Wallet (EIP-1193 / EIP-6963) ===================== */
+const discovered = [];
+window.addEventListener('eip6963:announceProvider', (e) => discovered.push(e.detail));
+window.dispatchEvent(new Event('eip6963:requestProvider'));
+
+function findProvider() {
+  const m = discovered.find((d) => /minerva/i.test(d.info?.name || '') || /minerva/i.test(d.info?.rdns || ''));
+  if (m) return { p: m.provider, name: m.info.name };
+  if (window.minerva?.request) return { p: window.minerva, name: 'Minerva Wallet' };
+  if (window.ethereum?.isMinerva) return { p: window.ethereum, name: 'Minerva Wallet' };
+  if (discovered[0]) return { p: discovered[0].provider, name: discovered[0].info.name };
+  if (window.ethereum?.request) return { p: window.ethereum, name: 'Dompet browser' };
+  return null;
+}
+
+async function ensureChain() {
+  const p = state.provider;
+  const cid = await p.request({ method: 'eth_chainId' });
+  if (BigInt(cid) === BigInt(NET.chainId)) return true;
+  try {
+    await p.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN_HEX }] });
+    return true;
+  } catch (err) {
+    if (err.code === 4902) {
+      await p.request({ method: 'wallet_addEthereumChain', params: [{
+        chainId: CHAIN_HEX, chainName: NET.name, rpcUrls: [NET.rpc],
+        nativeCurrency: { name: 'Minerva', symbol: 'MRV', decimals: 18 },
+        blockExplorerUrls: NET.explorer ? [NET.explorer] : undefined }] });
+      return true;
+    }
+    toast(`Ganti jaringan dompet ke <b>${NET.name}</b> (chain ${NET.chainId}) dulu.`, 'err');
+    return false;
+  }
+}
+
+async function connect() {
+  const found = findProvider();
+  if (!found) {
+    modal(`<h3 id="modalTitle">Minerva Wallet belum terpasang</h3>
+      <p>Minerva Chain memakai tanda tangan post-quantum (ML-DSA-65), jadi dompet EVM biasa tidak bisa menandatangani transaksinya. Pasang ekstensi Minerva Wallet, lalu muat ulang halaman ini.</p>
+      <a class="btn solid" href="${CONFIG.walletDownload}" target="_blank" rel="noopener">Unduh Minerva Wallet</a>`);
+    return false;
+  }
+  state.provider = found.p; state.providerName = found.name;
+  try {
+    const accs = await state.provider.request({ method: 'eth_requestAccounts' });
+    if (!accs?.length) throw new Error('Tidak ada akun');
+    state.account = accs[0];
+    await ensureChain();
+    bindProviderEvents();
+    await updateWalletUI();
+    toast(`Terhubung ke ${state.providerName}: <b>${short(state.account)}</b>`, 'ok');
+    return true;
+  } catch (e) {
+    toast(e.code === 4001 ? 'Koneksi dibatalkan.' : 'Gagal terhubung: ' + e.message, 'err');
+    return false;
+  }
+}
+
+let eventsBound = false;
+function bindProviderEvents() {
+  if (eventsBound || !state.provider.on) return; eventsBound = true;
+  state.provider.on('accountsChanged', (a) => { state.account = a[0] || null; updateWalletUI(); });
+  state.provider.on('chainChanged', () => updateWalletUI());
+}
+
+async function getBalance() {
+  try { return await state.provider.request({ method: 'eth_getBalance', params: [state.account, 'latest'] }); }
+  catch { return rpc('eth_getBalance', [state.account, 'latest']); }
+}
+
+async function updateWalletUI() {
+  const btn = $('#walletBtn');
+  if (!state.account) { btn.classList.remove('on'); $('#walletLabel').textContent = 'Hubungkan Dompet'; return; }
+  btn.classList.add('on');
+  $('#walletLabel').textContent = short(state.account);
+  try { state.balance = await getBalance(); $('#walletLabel').textContent = `${short(state.account)} · ${fromWei(state.balance, 2)} MRV`; } catch {}
+}
+
+function showAccount() {
+  modal(`<h3 id="modalTitle">Dompet Anda</h3>
+    <div class="acct">
+      <div><p class="chain-k">Alamat</p><div class="chain-v">${state.account}</div></div>
+      <div><p class="chain-k">Saldo</p><div class="chain-v">${state.balance ? fromWei(state.balance) : '—'} MRV</div></div>
+      <div><p class="chain-k">Jaringan</p><div class="chain-v">${NET.name} · ${NET.chainId}</div></div>
+    </div>
+    <p style="margin:0">Untuk memutus koneksi, gunakan menu situs terhubung di Minerva Wallet.</p>`);
+}
+
+$('#walletBtn').onclick = () => state.account ? showAccount() : connect();
+
+async function sendTx(tx) {
+  if (!state.account && !(await connect())) return null;
+  if (!(await ensureChain())) return null;
+  return state.provider.request({ method: 'eth_sendTransaction', params: [{ from: state.account, ...tx }] });
+}
+
+async function waitReceipt(hash, tries = 90) {
+  for (let i = 0; i < tries; i++) {
+    const r = await rpc('eth_getTransactionReceipt', [hash]).catch(() => null);
+    if (r) return r;
+    await new Promise((s) => setTimeout(s, 4000));
+  }
+  return null;
+}
+
+function busy(btn, on, label) {
+  if (on) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<i class="spin"></i>${label}`; }
+  else { btn.disabled = false; btn.innerHTML = btn.dataset.label; }
+}
+function txError(e) {
+  if (e?.code === 4001) return toast('Transaksi dibatalkan.', 'err');
+  toast('Transaksi gagal: ' + (e?.message || e), 'err', 9000);
+}
+
+/* ===================== Koleksi + mint NFT ===================== */
+function renderArt() {
+  $('#artGrid').innerHTML = ARTWORKS.map((a) => `
+    <figure class="art reveal">
+      <div class="art-frame">
+        <div style="aspect-ratio:${a.ratio}"><img src="${a.img}" alt="${a.alt}" loading="lazy"></div>
+        <span class="art-badge">NFT · Edisi terbatas</span>
+      </div>
+      <figcaption>
+        <span class="no">N° 0${a.id}</span>
+        <span><span class="t">${a.title}</span><span class="a">${a.artist}</span></span>
+        <span class="y">${a.year}</span>
+      </figcaption>
+      <div class="mint-row">
+        <div class="mint-meta">Tercetak <b id="m${a.id}">—</b> / ${CONFIG.maxPerArtwork}<div class="bar"><i id="b${a.id}"></i></div></div>
+        <button class="btn" type="button" data-mint="${a.id}">Mint · <span class="mprice">—</span> MRV</button>
+      </div>
+    </figure>`).join('');
+  document.querySelectorAll('[data-mint]').forEach((b) => b.onclick = () => mint(Number(b.dataset.mint), b));
+}
+
+async function loadMintData() {
+  let price = toWei(CONFIG.nftPriceFallback);
+  if (isAddr(CONFIG.nftContract)) {
+    try { price = BigInt(await call(CONFIG.nftContract, SEL.mintPrice)); } catch {}
+    for (const a of ARTWORKS) {
+      try {
+        const n = Number(BigInt(await call(CONFIG.nftContract, SEL.minted + pad32(a.id))));
+        $('#m' + a.id).textContent = n;
+        $('#b' + a.id).style.width = Math.min(100, n / CONFIG.maxPerArtwork * 100) + '%';
+      } catch {}
+    }
+  }
+  state.mintPrice = price;
+  document.querySelectorAll('.mprice').forEach((s) => s.textContent = fromWei(price));
+}
+
+async function mint(id, btn) {
+  if (!isAddr(CONFIG.nftContract)) return toast('Kontrak NFT belum di-deploy. Isi <b>CONFIG.nftContract</b> setelah deploy AeternaCollection.', 'err', 8000);
+  const art = ARTWORKS.find((a) => a.id === id);
+  busy(btn, true, 'Konfirmasi…');
+  try {
+    const hash = await sendTx({ to: CONFIG.nftContract, value: hex(state.mintPrice), data: SEL.mint + pad32(id) });
+    if (!hash) return;
+    btn.innerHTML = '<i class="spin"></i>Mencetak…';
+    const link = txLink(hash);
+    toast(`Transaksi terkirim${link ? ` · <a href="${link}" target="_blank" rel="noopener">lihat</a>` : ''}`);
+    const r = await waitReceipt(hash);
+    if (r && r.status === '0x1') { toast(`<b>${art.title}</b> sekarang milik Anda.`, 'ok', 9000); loadMintData(); updateWalletUI(); }
+    else if (r) toast('Mint gagal di chain (revert). Cek saldo dan sisa edisi.', 'err', 9000);
+    else toast('Belum terkonfirmasi. Cek status di explorer.', '', 9000);
+  } catch (e) { txError(e); }
+  finally { busy(btn, false); }
+}
+
+/* ===================== Tiket ===================== */
+function renderTickets() {
+  $('#types').innerHTML = CONFIG.tickets.map((t) => `
+    <button type="button" class="type" data-t="${t.id}" aria-pressed="${t.id === state.ticket}">
+      <b>${t.name}</b><span>${t.price} MRV</span><small>${t.note}</small>
+    </button>`).join('');
+  document.querySelectorAll('.type').forEach((b) => b.onclick = () => { state.ticket = b.dataset.t; renderTickets(); });
+  const t = CONFIG.tickets.find((x) => x.id === state.ticket);
+  $('#qVal').textContent = state.qty;
+  $('#total').textContent = fromWei(toWei(t.price) * BigInt(state.qty)) + ' MRV';
+}
+$('#qMinus').onclick = () => { state.qty = Math.max(1, state.qty - 1); renderTickets(); };
+$('#qPlus').onclick = () => { state.qty = Math.min(10, state.qty + 1); renderTickets(); };
+
+$('#payBtn').onclick = async () => {
+  if (!isAddr(CONFIG.treasury)) return toast('Alamat penerima belum diisi. Isi <b>CONFIG.treasury</b> dengan alamat Minerva lu.', 'err', 8000);
+  const t = CONFIG.tickets.find((x) => x.id === state.ticket);
+  const value = toWei(t.price) * BigInt(state.qty);
+  const btn = $('#payBtn');
+  busy(btn, true, 'Konfirmasi di dompet…');
+  try {
+    const hash = await sendTx({ to: CONFIG.treasury, value: hex(value) });
+    if (!hash) return;
+    btn.innerHTML = '<i class="spin"></i>Menunggu blok…';
+    const link = txLink(hash);
+    const rc = $('#receipt');
+    rc.classList.add('show');
+    rc.innerHTML = `<b style="color:var(--ivory)">${state.qty}× Tiket ${t.name}</b> · ${fromWei(value)} MRV<br>Hash: ${hash}${link ? `<br><a href="${link}" target="_blank" rel="noopener">Lihat di explorer</a>` : ''}<br><span id="rcStatus">Menunggu konfirmasi…</span>`;
+    const r = await waitReceipt(hash);
+    $('#rcStatus').textContent = r ? (r.status === '0x1' ? 'Terkonfirmasi. Simpan hash ini dan tunjukkan di pintu masuk.' : 'Transaksi gagal di chain.') : 'Belum terkonfirmasi, cek di explorer.';
+    if (r?.status === '0x1') { toast('Pembayaran tiket berhasil.', 'ok'); updateWalletUI(); }
+  } catch (e) { txError(e); }
+  finally { busy(btn, false); }
+};
+
+/* ===================== UI umum ===================== */
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+$('#menuBtn').onclick = () => { const o = $('#navLinks').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); };
+document.querySelectorAll('#navLinks a').forEach((a) => a.onclick = () => $('#navLinks').classList.remove('open'));
+$('#newsForm').onsubmit = (e) => { e.preventDefault(); e.target.reset(); toast('Terima kasih. Anda akan menerima kabar dari galeri.', 'ok'); };
+
+renderArt(); renderTickets(); loadMintData();
+const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+/* Sambung ulang otomatis kalau dompet sudah pernah diizinkan */
+setTimeout(async () => {
+  const f = findProvider(); if (!f) return;
+  try { const a = await f.p.request({ method: 'eth_accounts' }); if (a?.length) { state.provider = f.p; state.providerName = f.name; state.account = a[0]; bindProviderEvents(); updateWalletUI(); } } catch {}
+}, 400);
+</script>
+<script>
+{ const d=document.getElementById('dust'); if(d && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let h=''; for(let i=0;i<28;i++){ const s=(1+Math.random()*2.4).toFixed(1);
+    h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${(.25+Math.random()*.6).toFixed(2)};animation-duration:${(14+Math.random()*18).toFixed(1)}s;animation-delay:-${(Math.random()*30).toFixed(1)}s"></i>`; }
+  d.innerHTML=h; } }
+</script><script>
+{
+  /* preloader */
+  const ld=document.getElementById('loader');
+  const hide=()=>ld&&ld.classList.add('done');
+  addEventListener('load',()=>setTimeout(hide,500)); setTimeout(hide,2800);
+
+  /* parallax patung (desktop) */
+  const art=document.getElementById('heroArt');
+  if(art && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const img=art.querySelector('img'), glow=art.querySelector('.glow'); let raf=0;
+    document.querySelector('.hero').addEventListener('pointermove',e=>{
+      cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{
+        const x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5;
+        img.style.transform=`translate(${x*-18}px,${y*-14}px) rotateY(${x*4}deg)`;
+        glow.style.transform=`translate(${x*24}px,${y*18}px)`;
+      });
+    });
+  }
+
+  /* lightbox */
+  const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  document.addEventListener('click',e=>{
+    const im=e.target.closest('.art-frame img'); if(!im) return;
+    const fig=im.closest('figure'); lbImg.src=im.src; lbImg.alt=im.alt;
+    const t=fig?.querySelector('.t')?.textContent, a=fig?.querySelector('.a')?.textContent, y=fig?.querySelector('.y')?.textContent;
+    lbCap.innerHTML=''; if(t){lbCap.textContent=t; const sm=document.createElement('small'); sm.textContent=[a,y].filter(Boolean).join(' · '); lbCap.appendChild(sm);}
+    lb.classList.add('open');
+  });
+  const closeLb=()=>lb.classList.remove('open');
+  document.getElementById('lbClose').onclick=closeLb;
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+  /* nav aktif + CTA lengket */
+  const links=[...document.querySelectorAll('#navLinks a')];
+  const secIO=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+x.target.id)); } }),{rootMargin:'-45% 0px -50% 0px'});
+  ['koleksi','langit','tiket'].forEach(id=>{const el=document.getElementById(id); el&&secIO.observe(el);});
+  const cta=document.getElementById('stickyCta'), hero=document.querySelector('.hero'), tiket=document.getElementById('tiket');
+  let pastHero=false, atTiket=false; const upd=()=>cta.classList.toggle('show',pastHero&&!atTiket);
+  new IntersectionObserver(([x])=>{pastHero=!x.isIntersecting;upd();}).observe(hero);
+  new IntersectionObserver(([x])=>{atTiket=x.isIntersecting;upd();},{threshold:.1}).observe(tiket);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge · AETERNA</title>
+<meta name="description" content="Move AETERNA between Robinhood Chain and AETERNA Chain. Liquidity-backed, no wrapped token, guarded by ML-DSA-65 guardians.">
+<meta property="og:title" content="Bridge · AETERNA">
+<meta property="og:description" content="Move AETERNA between Robinhood Chain and AETERNA Chain. Liquidity-backed, no wrapped token, guarded by ML-DSA-65 guardians.">
+<meta property="og:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aeternachain.org/bridge/">
+<meta name="theme-color" content="#070504">
+<link rel="icon" type="image/png" href="/assets/img/t0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body data-page="bridge">
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/t3.png" alt="" width="38" height="38"><span>AETERNA</span></a>
+  <nav class="tabs" aria-label="Network pages">
+    <a data-tab="explorer" href="/explorer/">Explorer</a>
+    <a data-tab="bridge" href="/bridge/">Bridge</a>
+    <a data-tab="network" href="/network/">Network &amp; Supply</a>
+    <a data-tab="miners" href="/miners/">Miners</a>
+    <a data-tab="build" href="/build/">Build</a>
+    <a data-tab="verify" href="/verify/">Check it yourself</a>
+    <a data-tab="proof" href="/proof/">Proof</a>
+    <a data-tab="core" href="/core/">Core v1</a>
+    <a data-tab="roadmap" href="/roadmap/">Roadmap</a>
+  </nav>
+  <a class="home" href="/#mining">Mine</a>
+</header>
+<main>
+
+<p class="eyebrow">Bridge</p>
+<h1>Cross into <em class="gold">AETERNA</em></h1>
+<p class="lead">The ERC-20 on <span id="rName">Robinhood Chain</span> and the native coin on AETERNA are the same asset. Nothing is wrapped or minted: each side pays out of a liquidity vault. AETERNA-side releases need 2 of 3 ML-DSA-65 guardian signatures, checked on chain.</p>
+<div class="cards" id="bStats">
+  <div class="card"><p>AETERNA vault</p><b id="sNative">…</b></div>
+  <div class="card"><p><span class="rShort">Robinhood</span> vault</p><b id="sRemote">…</b></div>
+  <div class="card"><p>Bridge fee</p><b id="sFee">0.3%</b></div>
+  <div class="card"><p>Relayer</p><b id="sRelayer">…</b></div>
+</div>
+
+<section class="bx" id="bx">
+  <div class="bx-dir">
+    <button type="button" class="on" data-dir="in"><span class="rShort">Robinhood</span> → AETERNA</button>
+    <button type="button" data-dir="out">AETERNA → <span class="rShort">Robinhood</span></button>
+  </div>
+  <div class="bx-grid">
+    <div>
+      <label class="field">Amount<input id="bAmt" inputmode="decimal" placeholder="10" autocomplete="off"></label>
+      <p class="fine" id="bBal">&nbsp;</p>
+      <label class="field">Recipient <span class="fine" id="bRecipHint"></span><input id="bTo" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+      <div class="row" id="bActs"></div>
+      <p class="fine" id="bMsg"></p>
+    </div>
+    <div class="quote" id="bQuote">
+      <div><span>You send</span><b id="qSend">—</b></div>
+      <div><span>Bridge fee</span><b id="qFee">—</b></div>
+      <div><span>You receive</span><b id="qGet">—</b></div>
+      <div><span>Lane</span><b id="qLane">—</b></div>
+      <p class="fine" id="qNote"></p>
+    </div>
+  </div>
+</section>
+
+<h2>Your <em class="gold">transfers</em></h2>
+<div class="tbl"><table><thead><tr><th>When</th><th>Direction</th><th>Amount</th><th>Status</th><th>Source tx</th></tr></thead><tbody id="bHist"><tr><td colspan="5">No transfers from this browser yet.</td></tr></tbody></table></div>
+
+<h2>Provide <em class="gold">liquidity</em></h2>
+<p class="lead" style="margin-top:0">LPs deposit the ERC-20 into the <span class="rShort">Robinhood</span> vault. It pays out AETERNA → <span class="rShort">Robinhood</span> transfers, and LPs earn ETH rewards each epoch from bridge fees, weighted by how long their liquidity stays in. Withdrawals have a cooldown.</p>
+<div class="cards lp">
+  <div class="card"><p>Your share</p><b id="lShare">—</b></div>
+  <div class="card"><p>Pool</p><b id="lPool">—</b></div>
+  <div class="card"><p>ETH rewards</p><b id="lRew">—</b></div>
+</div>
+<div class="row" style="margin-top:18px"><input id="lAmt" class="inp" inputmode="decimal" placeholder="Amount to deposit"><button class="btn solid" id="lDep" type="button">Deposit</button><button class="btn" id="lWd" type="button">Request withdrawal</button><button class="btn" id="lClaim" type="button">Claim ETH</button></div>
+<p class="fine" id="lMsg"></p>
+
+<h2>Contracts</h2>
+<div class="tbl"><table class="kv"><tbody id="bContracts"></tbody></table></div>
+<p class="fine">Built from Minerva Bridge (MIT): the same contracts, guardian scheme, fees and caps. This is the testnet bridge: the ERC-20 is a test token and the AETERNA side is the public testnet.</p>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="x" type="button" id="modalX" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+</main>
+<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT)</span></footer>
+<script src="/assets/js/brandmarks.js" defer></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/aeterna-chain.js"></script>
+<script src="/assets/js/docs.js"></script>
+<script src="/assets/js/bridge.js"></script>
+</body>
+</html>

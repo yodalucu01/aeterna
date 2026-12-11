@@ -1,0 +1,16 @@
+{
+  "_note": "Static pointers the /proof page re-checks live on every load. Hashes and addresses only; nothing here is trusted without a chain read.",
+  "sampleTx": {
+    "pqLock": "0xebad1a0120e6a00b367446e192e281dc5491705efb80e5e2bf2841e3d9b37025",
+    "bridgeOutRelease": "0x008ec2d7056860dd27000621d1d5aa19af7dd9bfa47224315f34fe3bea853834",
+    "bridgeInDeposit": "0xb96445aadecabb2909e92e86f6186b19768ee84d74f2c628c9f35a93aff19653",
+    "bridgeInRelease": "0x29aa5a7bddb5154f7c194b1266079b143094f85f37348f207593e8df9a7cfc14"
+  },
+  "legacyTx": "0xf86680843b9aca0082520894000000000000000000000000000000000000dead808083016c7ea09994d58385bd3b959afadad203e54d41a2591c77fed12d3463467d9569967bdda02aaf535c1b14947c0edc7b43c01619fdb621f2e5d3c42c96d90a2125fae5b71d",
+  "upstream": {
+    "node": "https://github.com/MinervaQuantum/minerva-network",
+    "bridge": "https://github.com/MinervaQuantum/minerva-bridge",
+    "license": "MIT"
+  },
+  "source": ""
+}

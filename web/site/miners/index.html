@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miners · AETERNA</title>
+<meta name="description" content="Download the AETERNA node, point it at your post-quantum address and mine the testnet.">
+<meta property="og:title" content="Miners · AETERNA">
+<meta property="og:description" content="Download the AETERNA node, point it at your post-quantum address and mine the testnet.">
+<meta property="og:image" content="https://aeternachain.org/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aeternachain.org/miners/">
+<meta name="theme-color" content="#070504">
+<link rel="icon" type="image/png" href="/assets/img/t0.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body data-page="miners">
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/img/t3.png" alt="" width="38" height="38"><span>AETERNA</span></a>
+  <nav class="tabs" aria-label="Network pages">
+    <a data-tab="explorer" href="/explorer/">Explorer</a>
+    <a data-tab="bridge" href="/bridge/">Bridge</a>
+    <a data-tab="network" href="/network/">Network &amp; Supply</a>
+    <a data-tab="miners" href="/miners/">Miners</a>
+    <a data-tab="build" href="/build/">Build</a>
+    <a data-tab="verify" href="/verify/">Check it yourself</a>
+    <a data-tab="proof" href="/proof/">Proof</a>
+    <a data-tab="core" href="/core/">Core v1</a>
+    <a data-tab="roadmap" href="/roadmap/">Roadmap</a>
+  </nav>
+  <a class="home" href="/#mining">Mine</a>
+</header>
+<main>
+
+<p class="eyebrow">Miners</p>
+<h1>Mine <em class="gold">AETERNA</em></h1>
+<p class="lead">AETERNA is proof of work. Your node finds blocks and pays them to your own post-quantum address: 1 AETERNA per block plus 30% of the block's base fees. Testnet coins have no value.</p>
+<h2>1. Download the <em class="gold">node</em></h2>
+<div class="tbl"><table><thead><tr><th>System</th><th>File</th><th>SHA-256</th></tr></thead><tbody id="downloads"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+<p class="fine">Built from the AETERNA fork of Minerva's node (CoreGeth 1.12.22, MIT). The files are not code-signed yet: check the SHA-256 before running. Linux build is static and runs on any x86-64 distribution.</p>
+<h2>2. Get an <em class="gold">address</em></h2>
+<p class="lead" style="margin-top:0">Create a post-quantum account on the <a class="ul" href="/#akun">home page</a>. Only that kind of address can spend what you mine; keep its Recovery Kit safe.</p>
+<h2>3. Start <em class="gold">mining</em></h2>
+<pre class="code" id="mineSteps"></pre>
+<div class="row"><button class="btn solid" id="copySteps" type="button">Copy commands</button><a class="btn" href="/download/aeterna-testnet-genesis.json" download>Download genesis.json</a></div>
+<h2>Bootnode</h2>
+<pre class="code">enode://ed08652f77feca5743a222ddef5ad5898f3774b4646d27081f4ce9ff2d834257cb4348ab8c09c36f7fa3fe71cdaa06a7595e2a029facda38ee9d4df5a615b8ba@203.194.113.116:30403</pre>
+<p class="fine" id="p2pNote">The public node takes peers on TCP/UDP port 30403.</p>
+<h2>Good to know</h2>
+<div class="tbl"><table class="kv"><tbody>
+<tr><td>Algorithm</td><td>Ethash. The first DAG (about 1 GB) is built on the first start and takes a few minutes</td></tr>
+<tr><td>Target</td><td>One block every 12 seconds; difficulty adjusts every block</td></tr>
+<tr><td>Reward</td><td>1 AETERNA per block, halving every 10,500,000 blocks, plus 30% of base fees</td></tr>
+<tr><td>GPU miners</td><td>Ethash miners that use getWork can point at your own node's RPC. Not tested by us yet</td></tr>
+</tbody></table></div>
+
+</main>
+<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT)</span></footer>
+<script src="/assets/js/brandmarks.js" defer></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/aeterna-chain.js"></script>
+<script src="/assets/js/docs.js"></script>
+
+</body>
+</html>
