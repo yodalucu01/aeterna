@@ -32,9 +32,10 @@
   <section class="bx">
     <p class="eyebrow" style="margin:0 0 6px">02 · Buyback</p>
     <h2 style="margin-top:0">Buy back and <em class="gold">burn</em></h2>
-    <p class="lead" style="margin-top:0">Enter dollars. Your connected wallet pays the matching ETH at the live price, and every token bought goes straight to 0x…dEaD in the same transaction (Pons curve before graduation, Uniswap v4 after). The buy is simulated first; you confirm it in your wallet.</p>
+    <p class="lead" style="margin-top:0">Pick or type any dollar amount, up to $500. Your connected wallet pays the matching ETH at the live price, and every token bought goes straight to 0x…dEaD in the same transaction (Pons curve before graduation, Uniswap v4 after). The buy is simulated first; you confirm it in your wallet.</p>
     <form id="bf">
       <label class="field">Dollars to spend<input id="usd" inputmode="decimal" placeholder="10" autocomplete="off"></label>
+      <div class="usdq" role="group" aria-label="Quick amounts"><button type="button" class="wopt" data-usd="5">$5</button><button type="button" class="wopt" data-usd="10">$10</button><button type="button" class="wopt" data-usd="15">$15</button><button type="button" class="wopt" data-usd="25">$25</button><button type="button" class="wopt" data-usd="50">$50</button></div>
       <div class="row"><button class="btn" type="button" id="bquote">Get quote</button><button class="btn solid" type="submit" id="bgo" disabled>Buy and burn</button></div>
     </form>
     <p class="fine" id="bq"></p>

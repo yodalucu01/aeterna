@@ -136,6 +136,7 @@
   // 02 · buy and burn: quote first (simulated on chain), then one transaction from the wallet
   let Q = null;
   $("usd").oninput = () => { Q = null; $("bgo").disabled = true; $("bq").textContent = ""; };
+  document.querySelectorAll(".usdq [data-usd]").forEach((x) => (x.onclick = () => { $("usd").value = x.dataset.usd; $("usd").oninput(); document.querySelectorAll(".usdq [data-usd]").forEach((y) => y.classList.toggle("on", y === x)); $("bquote").click(); }));
   $("bquote").onclick = async () => {
     const u = $("usd").value.trim(); if (!u) return say("bm", "Enter dollars first.", false);
     const b = $("bquote"); b.disabled = true; say("bm", "Simulating the buy on the chain…", true);
