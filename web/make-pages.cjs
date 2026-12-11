@@ -36,12 +36,12 @@ const shell = (page, title, desc, body) => `<!DOCTYPE html>
     <a data-tab="core" href="/core/">Core v1</a>
     <a data-tab="roadmap" href="/roadmap/">Roadmap</a>
   </nav>
-  <div class="top-r"><a class="gh-ico" href="https://x.com/aeternachain" target="_blank" rel="noopener" aria-label="AETERNA on X" title="@aeternachain on X"><img src="/assets/img/brand/x.svg" width="16" height="16" alt=""></a><a class="gh-ico" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><img src="/assets/img/brand/github.svg" width="18" height="18" alt=""></a><a class="home" href="/#mining">Mine</a></div>
+  <div class="top-r"><a class="gh-ico" href="https://x.com/aeternachain" target="_blank" rel="noopener" aria-label="AETERNA on X" title="@aeternachain on X"><img src="/assets/img/brand/x.svg" width="16" height="16" alt=""></a><a class="gh-ico" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><img src="/assets/img/brand/github.svg" width="18" height="18" alt=""></a><a class="gh-ico" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener" aria-label="SDK on npm" title="aeterna-chain SDK on npm"><img src="/assets/img/brand/npm.svg" width="20" height="20" alt=""></a><a class="home" href="/#mining">Mine</a></div>
 </header>
 <main>
 ${body}
 </main>
-<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT) · <a class="ul" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener">source on GitHub</a> · <a class="ul" href="https://x.com/aeternachain" target="_blank" rel="noopener">X @aeternachain</a> · <a class="ul" href="/proof/">proof</a></span></footer>
+<footer class="foot"><span id="netState"><span class="live-dot"></span>Connecting…</span><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT) · <a class="ul" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener">source on GitHub</a> · <a class="ul" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener">SDK on npm</a> · <a class="ul" href="https://x.com/aeternachain" target="_blank" rel="noopener">X @aeternachain</a> · <a class="ul" href="/proof/">proof</a></span></footer>
 <script src="/assets/js/brandmarks.js" defer></script>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/aeterna-chain.js"></script>
@@ -152,6 +152,13 @@ const pages = {
 <tr><td>Genesis</td><td class="mono">https://aeternachain.org/genesis.json</td></tr>
 <tr><td>Public RPC methods</td><td>Reads (eth_call, getBalance, getLogs, blocks, receipts…) and minerva_sendRawPQTransaction. Admin, personal and miner methods are not served</td></tr>
 </tbody></table></div>
+<h2>SDK and CLI: <em class="gold">aeterna-chain</em> on npm</h2>
+<p>ML-DSA-65 accounts and type-0x4D transactions from a terminal or Node.js. Recovery Kits use the same format as this site, so an account made here works in the CLI and the other way round. <a class="ul" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener">npmjs.com/package/aeterna-chain</a> · <a class="ul" href="https://github.com/yodalucu01/aeterna/tree/main/sdk" target="_blank" rel="noopener">source</a></p>
+<pre class="code">npx aeterna-chain new                 # ML-DSA-65 account, saved as an encrypted Recovery Kit
+npx aeterna-chain faucet              # 10 test AETERNA
+npx aeterna-chain send 0x000000000000000000000000000000000000dEaD 1
+npx aeterna-chain tx &lt;hash&gt;           # type 0x4d (post-quantum, ML-DSA-65)
+npx aeterna-chain check-ecdsa         # sends an ordinary ECDSA tx and prints the node's refusal</pre>
 <h2>Send a transaction from <em class="gold">Node.js</em></h2>
 <pre class="code">npm install @minervaquantum/pq-native-tx
 

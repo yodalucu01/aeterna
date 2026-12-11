@@ -47,6 +47,7 @@ rep(`aria-label="Hubungkan Minerva Wallet"`, `aria-label="Hubungkan dompet"`);
 rep(`<div class="nav-right">`, `<div class="nav-right">
     <a class="gh-ico" href="https://x.com/aeternachain" target="_blank" rel="noopener" aria-label="AETERNA on X" title="@aeternachain on X"><img src="assets/img/brand/x.svg" width="16" height="16" alt=""></a>
     <a class="gh-ico" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><img src="assets/img/brand/github.svg" width="18" height="18" alt=""></a>
+    <a class="gh-ico" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener" aria-label="SDK on npm" title="aeterna-chain SDK on npm"><img src="assets/img/brand/npm.svg" width="20" height="20" alt=""></a>
     <button class="ca-chip" id="caChip" type="button" hidden title="Salin alamat kontrak"><span>CA</span><code>—</code></button>`);
 
 // ---------------------------------------------------------------- hero
@@ -57,6 +58,7 @@ rep(`<a class="btn solid" href="#tiket">Pesan Tiket · MRV</a>
       <a class="btn" href="#koleksi">Koleksi Digital</a>`, `<a class="btn solid" href="#akun">Create account</a>
       <a class="btn" href="#mining">Start mining</a>
       <a class="btn gh-btn" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener"><img src="assets/img/brand/github.svg" width="16" height="16" alt="">Source on GitHub</a>
+      <a class="btn gh-btn" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener"><img src="assets/img/brand/npm.svg" width="18" height="18" alt="">SDK on npm</a>
       <a class="btn gh-btn" href="https://x.com/aeternachain" target="_blank" rel="noopener"><img src="assets/img/brand/x.svg" width="14" height="14" alt="">Follow @aeternachain</a>
       <a class="btn" id="buyLink" href="#" target="_blank" rel="noopener" hidden>Buy</a>`);
 rep(`<span>Tanggal<b>[TANGGAL PAMERAN]</b></span>
@@ -203,7 +205,7 @@ between(`<div class="news">`, `<div class="foot-bottom">`, `<div class="news">
     <div style="flex:1 1 360px">
       <p style="margin:0 0 14px;font-family:var(--serif);font-size:clamp(32px,3vw,44px);font-weight:300;color:var(--ivory)">The chain, <em class="gold">open</em></p>
       <p style="margin:0;font-size:16px;line-height:1.7;color:var(--muted-2)">System contracts live at fixed addresses from the first block. Check any of them in the explorer.</p>
-      <p class="doclinks"><a class="ul" href="https://x.com/aeternachain" target="_blank" rel="noopener">X @aeternachain</a><a class="ul" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener">GitHub</a><a class="ul" href="/proof/">Proof</a><a class="ul" href="/bridge/">Bridge</a><a class="ul" href="/explorer/">Explorer</a><a class="ul" href="/network/">Network &amp; Supply</a><a class="ul" href="/verify/">Check it yourself</a><a class="ul" href="/core/">Core v1</a></p>
+      <p class="doclinks"><a class="ul" href="https://x.com/aeternachain" target="_blank" rel="noopener">X @aeternachain</a><a class="ul" href="https://github.com/yodalucu01/aeterna" target="_blank" rel="noopener">GitHub</a><a class="ul" href="https://www.npmjs.com/package/aeterna-chain" target="_blank" rel="noopener">npm</a><a class="ul" href="/proof/">Proof</a><a class="ul" href="/bridge/">Bridge</a><a class="ul" href="/explorer/">Explorer</a><a class="ul" href="/network/">Network &amp; Supply</a><a class="ul" href="/verify/">Check it yourself</a><a class="ul" href="/core/">Core v1</a></p>
     </div>
     <ul class="contracts" id="contracts"></ul>
   </div>
