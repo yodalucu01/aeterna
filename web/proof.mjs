@@ -106,7 +106,8 @@ export function makeProof({ rpc, chainStats, chainId, genesis, remoteRpc, relaye
     // 12 source
     claim("source", "Built from Minerva (MIT): the node, the SDK and the bridge", "LIVE", "upstream sources are public; AETERNA changes chain ids, genesis, client name and the doctor checks",
       [{ how: "Minerva node", url: ev.upstream.node }, { how: "Minerva bridge", url: ev.upstream.bridge }]);
-    claim("aeterna-source", "AETERNA's own changes are public", ev.source ? "LIVE" : "NOT YET", ev.source ? ev.source : "not published yet", ev.source ? [{ how: "repository", url: ev.source }] : []);
+    const repo = ev.source ? await safe(async () => { const m = ev.source.match(/github\.com\/([^/]+\/[^/]+)/); const r = await fetch(`https://api.github.com/repos/${m[1]}`, { headers: { "user-agent": "aeterna-proof" }, signal: AbortSignal.timeout(8000) }); if (!r.ok) return { err: "repository not reachable (" + r.status + ")" }; const j = await r.json(); const c = await fetch(`https://api.github.com/repos/${m[1]}/contents/node/patches/aeterna-node.patch`, { headers: { "user-agent": "aeterna-proof" }, signal: AbortSignal.timeout(8000) }); return { pub: !j.private, pushed: j.pushed_at, files: c.ok }; }) : null;
+    claim("aeterna-source", "AETERNA's own changes are public", repo && repo.pub && repo.files ? "LIVE" : "NOT YET", !ev.source ? "not published yet" : repo.err || `${ev.source} (public, last push ${repo.pushed})`, ev.source ? [{ how: "repository", url: ev.source }, { how: "node patch", url: ev.source + "/blob/main/node/patches/aeterna-node.patch" }] : []);
 
     // 13 token + mainnet: plainly not yet unless set
     const tok = await safe(panelToken);
@@ -130,7 +131,7 @@ export function makeProof({ rpc, chainStats, chainId, genesis, remoteRpc, relaye
 <main><p class="eyebrow">Proof</p><h1>Every claim, <em class="gold">checked live</em></h1>
 <p class="lead">This page re-reads the chains on every load (cached 60 s) and says what is live and what is not yet. ${d.summary.live} of ${d.summary.total} claims are live. Checked ${esc(d.checkedAt)} on ${esc(d.chain.name)} (chain ${d.chain.chainId}). Machine-readable: <a class="ul" href="/proof.json">/proof.json</a>.</p>
 <div class="tbl"><table><tbody>${rows}</tbody></table></div></main>
-<footer class="foot"><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT)</span></footer></body></html>`;
+<footer class="foot"><span>AETERNA Chain · a post-quantum proof-of-work Layer 1 · built from Minerva (MIT) · <a class="ul" href="https://github.com/yodalucu01/aeterna">source on GitHub</a></span></footer></body></html>`;
   }
 
   function llms(d) {
