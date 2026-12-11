@@ -1,0 +1,24 @@
+{
+  "name": "aeterna-chain",
+  "version": "0.1.0",
+  "description": "SDK and CLI for AETERNA Chain: ML-DSA-65 (post-quantum) accounts and type-0x4D transactions. Same Recovery Kit format as aeternachain.org.",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": { ".": "./index.mjs" },
+  "bin": { "aeterna-chain": "bin/aeterna-chain.mjs" },
+  "files": ["index.mjs", "kit.mjs", "bin/", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/live-testnet.mjs" },
+  "keywords": ["aeterna", "post-quantum", "ml-dsa", "ml-dsa-65", "fips-204", "blockchain", "minerva", "robinhood-chain"],
+  "homepage": "https://aeternachain.org/build/",
+  "repository": { "type": "git", "url": "git+https://github.com/yodalucu01/aeterna.git", "directory": "sdk" },
+  "bugs": { "url": "https://github.com/yodalucu01/aeterna/issues" },
+  "license": "MIT",
+  "dependencies": {
+    "@minervaquantum/pq-native-tx": "^0.1.2",
+    "@noble/ciphers": "^2.0.0",
+    "@noble/hashes": "^2.0.0",
+    "@noble/post-quantum": "0.7.1",
+    "viem": "^2.38.5"
+  }
+}
