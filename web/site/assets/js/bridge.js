@@ -45,6 +45,7 @@
   /* ---------------- AETERNA PQ account (same kit as the home page) ---------------- */
   const KIT_KEY = 'aeterna.chain.kit.' + C.chainId;
   const ACC = { kit: null, key: null };
+  try { const old = 'aeterna.chain.kit.46637'; if (C.chainId !== 46637 && !localStorage.getItem(KIT_KEY) && localStorage.getItem(old)) { localStorage.setItem(KIT_KEY, localStorage.getItem(old)); localStorage.removeItem(old); } } catch {}
   try { ACC.kit = JSON.parse(localStorage.getItem(KIT_KEY) || 'null'); } catch {}
   const pqAddr = () => ACC.key?.address || ACC.kit?.account || null;
   function unlock() {

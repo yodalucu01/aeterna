@@ -90,7 +90,11 @@ $('#explorerLink').href = '/explorer/';
 // Only the encrypted Recovery Kit is stored. The key exists in memory after you unlock, until you close the tab.
 const KIT_KEY = 'aeterna.chain.kit.' + CONFIG.chainId;
 const ACC = { kit: null, key: null };
-function loadKit() { try { ACC.kit = JSON.parse(localStorage.getItem(KIT_KEY) || 'null'); } catch { ACC.kit = null; } }
+function loadKit() {
+  // Accounts made while the site briefly ran with the devnet config were stored under the 46637 key: the key and address are the same on every chain, so move them over.
+  try { const old = 'aeterna.chain.kit.46637'; if (CONFIG.chainId !== 46637 && !localStorage.getItem(KIT_KEY) && localStorage.getItem(old)) { localStorage.setItem(KIT_KEY, localStorage.getItem(old)); localStorage.removeItem(old); } } catch {}
+  try { ACC.kit = JSON.parse(localStorage.getItem(KIT_KEY) || 'null'); } catch { ACC.kit = null; }
+}
 function saveKit(kit) { localStorage.setItem(KIT_KEY, JSON.stringify(kit)); ACC.kit = kit; }
 const myAddress = () => ACC.key?.address || ACC.kit?.account || null;
 function downloadKit(kit) {
